@@ -5,6 +5,7 @@ import {
   ConfirmDialog,
   EditorLayout,
   Field,
+  ImageUploader,
   TagListEditor,
   TextAreaField,
 } from '../components/AdminUi';
@@ -25,6 +26,7 @@ function createEmptyForm() {
   return {
     id: '',
     organization: '',
+    logo: '',
     location: '',
     startDate: '',
     endDate: '',
@@ -45,6 +47,7 @@ function buildFormFromItem(item, localizedExperiences) {
   return {
     id: item.id || '',
     organization: item.organization || '',
+    logo: item.logo || '',
     location: item.location || '',
     startDate: item.startDate || '',
     endDate: item.endDate || '',
@@ -115,9 +118,6 @@ export default function ExperiencesEditor({ data, onSaveMany }) {
       if (isNew && key === 'title' && !idManuallyEdited) {
         next.id = toSlug(value);
       }
-      if (key === 'current' && value === true) {
-        next.endDate = '';
-      }
       return next;
     });
     if (errors[key] || (key === 'current' && errors.endDate)) {
@@ -150,16 +150,17 @@ export default function ExperiencesEditor({ data, onSaveMany }) {
       nextErrors.location = 'Lokasi belum diisi. Lokasi memberi konteks sistem kerja atau studi. Contoh: Sidoarjo atau Remote.';
     }
 
-    if (!form.startDate.trim()) {
+    const cleanStartDate = form.startDate.trim();
+    const cleanEndDate = form.endDate.trim();
+
+    if (!cleanStartDate) {
       nextErrors.startDate = 'Tanggal mulai belum diisi. Tanggal mulai dibutuhkan untuk linimasa pengalaman. Pilih tanggal mulai.';
     }
 
-    if (!form.current) {
-      if (!form.endDate.trim()) {
-        nextErrors.endDate = 'Tanggal selesai belum diisi. Pengalaman yang sudah selesai memerlukan tanggal berakhir. Pilih tanggal selesai atau centang "Masih berlangsung saat ini".';
-      } else if (form.startDate.trim() && form.endDate < form.startDate) {
-        nextErrors.endDate = 'Tanggal selesai lebih awal dari tanggal mulai. Urutan waktu pengalaman harus valid. Pilih tanggal yang sama atau setelah tanggal mulai.';
-      }
+    if (!form.current && !cleanEndDate) {
+      nextErrors.endDate = 'Tanggal selesai belum diisi. Pengalaman yang sudah selesai memerlukan tanggal berakhir. Pilih tanggal selesai atau centang "Masih berlangsung saat ini".';
+    } else if (cleanEndDate && cleanStartDate && cleanEndDate < cleanStartDate) {
+      nextErrors.endDate = 'Tanggal selesai lebih awal dari tanggal mulai. Urutan waktu pengalaman harus valid. Pilih tanggal yang sama atau setelah tanggal mulai.';
     }
 
     if (!form.title.trim()) {
@@ -203,9 +204,10 @@ export default function ExperiencesEditor({ data, onSaveMany }) {
       id: cleanId,
       title: form.title.trim(),
       organization: form.organization.trim(),
+      logo: form.logo.trim(),
       type: form.type.trim(),
       startDate: form.startDate.trim(),
-      endDate: form.current ? '' : form.endDate.trim(),
+      endDate: form.endDate.trim(),
       location: form.location.trim(),
       description: form.description.trim(),
       technologies: form.technologies.map((t) => t.trim()).filter(Boolean),
@@ -308,18 +310,28 @@ export default function ExperiencesEditor({ data, onSaveMany }) {
         emptyTitle="Tidak ada pengalaman yang cocok"
         emptyMessage="Ubah kata kunci pencarian atau tambah pengalaman baru."
         renderListItem={(item) => (
-          <div className="min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="truncate font-semibold text-text-main">{item.title}</span>
-              {item.current && (
-                <span className="shrink-0 rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary">
-                  Aktif
-                </span>
-              )}
+          <div className="flex min-w-0 items-center gap-2.5">
+            {item.logo && (
+              <img
+                src={item.logo}
+                alt=""
+                loading="lazy"
+                className="h-8 w-8 shrink-0 rounded border border-border bg-white p-0.5 object-contain"
+              />
+            )}
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate font-semibold text-text-main">{item.title}</span>
+                {item.current && (
+                  <span className="shrink-0 rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary">
+                    Aktif
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 truncate text-xs text-text-muted">
+                {item.organization} · {item.startDate}
+              </p>
             </div>
-            <p className="mt-0.5 truncate text-xs text-text-muted">
-              {item.organization} · {item.startDate}
-            </p>
           </div>
         )}
       >
@@ -385,6 +397,16 @@ export default function ExperiencesEditor({ data, onSaveMany }) {
                 error={errors.organization}
                 required
               />
+              <ImageUploader
+                id="exp-logo"
+                label="Logo Instansi"
+                currentPath={form.logo}
+                folder="experiences"
+                suggestedName={toSlug(form.organization) || form.id || 'logo-instansi'}
+                onUploaded={(path) => updateField('logo', path)}
+                hint="Opsional. Gambar otomatis dikonversi ke .webp (disarankan rasio persegi atau transparan)."
+                error={errors.logo}
+              />
               <Field
                 id="exp-location"
                 label="Lokasi"
@@ -408,7 +430,7 @@ export default function ExperiencesEditor({ data, onSaveMany }) {
                 label="Masih berlangsung saat ini"
                 checked={form.current}
                 onChange={(checked) => updateField('current', checked)}
-                hint="Jika dicentang, tanggal selesai dikosongkan dan halaman publik menampilkan label Sekarang."
+                hint="Jika dicentang, pengalaman ditandai Aktif. Tanggal selesai boleh dikosongkan (tampil sebagai Sekarang), atau diisi perkiraan tanggal selesai seperti masa studi 2024 sampai 2028."
               />
               <Field
                 id="exp-end-date"
@@ -416,7 +438,11 @@ export default function ExperiencesEditor({ data, onSaveMany }) {
                 type="date"
                 value={form.endDate}
                 onChange={(val) => updateField('endDate', val)}
-                disabled={form.current}
+                hint={
+                  form.current
+                    ? 'Opsional saat masih berlangsung. Kosongkan untuk menampilkan Sekarang, atau isi perkiraan tanggal selesai.'
+                    : undefined
+                }
                 error={errors.endDate}
                 required={!form.current}
               />

@@ -9,7 +9,13 @@ const MAX_UPLOAD_BODY_BYTES = 8 * 1024 * 1024;
 const WEBP_DATA_URL_PREFIX = 'data:image/webp;base64,';
 
 const ALLOWED_REMOTE_ADDRS = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
-const ALLOWED_UPLOAD_FOLDERS = new Set(['projects', 'certificates', 'achievements', 'profile']);
+const ALLOWED_UPLOAD_FOLDERS = new Set([
+  'projects',
+  'certificates',
+  'achievements',
+  'experiences',
+  'profile',
+]);
 
 const DATA_FILES = {
   projects: { path: 'src/data/projects.json', type: 'array' },
@@ -181,7 +187,7 @@ async function handleUpload(req, res, rootDir) {
   const { folder, filename, dataUrl } = body;
   if (typeof folder !== 'string' || !ALLOWED_UPLOAD_FOLDERS.has(folder)) {
     sendJson(res, 400, {
-      error: 'Folder tujuan tidak valid. Pilih projects, certificates, achievements, atau profile.',
+      error: 'Folder tujuan tidak valid. Pilih projects, certificates, achievements, experiences, atau profile.',
     });
     return;
   }
