@@ -1,32 +1,148 @@
 const projectText = {
-  'bengkel-wahyu-putra': ['Sistem pengelolaan pesanan servis bubut dengan pemesanan servis online dan pelacakan pesanan.', 'Bengkel Wahyu Putra adalah sistem pengelolaan pesanan servis bubut. Sistem ini menyediakan pemesanan servis online dan pelacakan pesanan.', ['Halaman utama berisi informasi layanan dan formulir kontak', 'Dasbor admin untuk mengelola janji servis, pelanggan, dan pesanan', 'Portal pelanggan untuk melihat riwayat servis dan membuat janji', 'Desain responsif untuk perangkat seluler dan desktop']],
-  'kopi-iot': ['Sistem IoT untuk membantu penjual kopi memantau dan mengelola volume ampas kopi.', 'Kopi IoT adalah sistem pengelolaan ampas kopi berbasis Internet of Things. Sistem ini membantu penjual kopi memantau volume ampas dan memberi tahu pengemudi saat ampas siap diambil.', ['Pemantauan volume ampas kopi berbasis IoT', 'Notifikasi untuk pengemudi saat ampas siap diambil', 'Dasbor admin untuk mengelola penjual kopi dan pengemudi', 'Desain responsif untuk perangkat seluler dan desktop']],
-  sidowaras: ['Situs informasi dan panduan Indeks Massa Tubuh (IMT) serta kebutuhan kalori harian bagi warga Sidoarjo.', 'SidoWaras, singkatan dari “Sidoarjo Waras”, adalah situs yang membantu masyarakat memahami Indeks Massa Tubuh (IMT) dan kebutuhan kalori harian.', ['Kalkulator IMT dan kebutuhan kalori interaktif', 'Rekomendasi gaya hidup sehat berdasarkan hasil IMT', 'Konten edukasi tentang gaya hidup sehat', 'Desain responsif untuk perangkat seluler dan desktop']],
-  aturuang: ['Situs edukasi pengelolaan keuangan dan anggaran untuk membantu anak muda mengatur keuangan secara mandiri.', 'AturUang adalah situs edukasi pengelolaan keuangan dan anggaran yang membantu anak muda mengatur keuangan secara mandiri dan praktis.', ['Alat penganggaran interaktif', 'Penetapan dan pelacakan target keuangan', 'Konten edukasi literasi keuangan', 'Desain responsif untuk perangkat seluler dan desktop']],
-  movinfo: ['Situs informasi film yang menyajikan detail film dan serial TV terbaru.', 'MovInfo adalah situs informasi film dengan detail film dan serial TV, termasuk pemeran, kru, ringkasan cerita, dan ulasan pengguna.', ['Pencarian dan filter film interaktif', 'Informasi lengkap film dan serial TV', 'Ulasan dan penilaian pengguna', 'Desain responsif untuk perangkat seluler dan desktop']],
-  'the-news': ['Situs berita dengan kabar terbaru dan artikel dari berbagai topik.', 'The News adalah situs berita yang memuat kabar terbaru dan artikel tentang politik, teknologi, olahraga, hiburan, dan topik lainnya.', ['Pembaruan berita dan notifikasi', 'Artikel berita yang dikelompokkan berdasarkan kategori', 'Pencarian untuk menemukan topik berita', 'Desain responsif untuk perangkat seluler dan desktop']],
-  'spentaru-archive': ['Arsip digital untuk menyimpan dan mengelola dokumen serta catatan historis SMP Negeri 1 Waru.', 'Spentaru Archive adalah solusi digital untuk menyimpan dan mengelola dokumen serta catatan historis SMP Negeri 1 Waru.', ['Login dengan kontrol akses berbasis peran', 'Unggah dan pengelolaan dokumen oleh administrator', 'Pencarian dan filter dokumen', 'Pengenalan gambar untuk kategorisasi dokumen', 'Desain responsif untuk perangkat seluler dan desktop']],
-  digitalance: ['Marketplace berbasis web untuk siswa SMK Telkom Sidoarjo agar dapat menampilkan dan menjual keterampilan digital.', 'Digitalance adalah marketplace berbasis web untuk SMK Telkom Sidoarjo yang membantu siswa menampilkan dan menjual produk serta layanan digital.', ['Registrasi dan autentikasi pengguna', 'Etalase keterampilan dan portfolio siswa', 'Marketplace untuk membeli dan menjual produk serta layanan digital', 'Dasbor admin untuk mengelola pengguna, produk, dan transaksi', 'Desain responsif untuk perangkat seluler dan desktop']],
-  'samling-ai': ['Solusi pengelolaan sampah berbasis data untuk mengoptimalkan operasional pengangkutan dengan analitik dan machine learning.', 'Samling AI, dari frasa “Sampah Lingkungan”, adalah solusi pengelolaan sampah berbasis data untuk meningkatkan efisiensi pengangkutan.', ['Registrasi dan autentikasi pengguna', 'Dasbor admin berbasis prediksi', 'Rekomendasi rute pengemudi berdasarkan pola sampah', 'Chatbot untuk melaporkan masalah pengangkutan dan memberi masukan', 'Desain responsif untuk perangkat seluler dan desktop']],
-  'samling-ai-driver': ['Aplikasi web PWA untuk pengemudi armada pengangkut sampah dengan panduan rute dari backend AI.', 'Samling Driver adalah aplikasi web PWA yang mengutamakan perangkat seluler untuk pengemudi armada pengangkut sampah. Aplikasi ini memberi panduan rute dari rekomendasi backend AI.', ['Login dan autentikasi pengemudi', 'Panduan rute berdasarkan rekomendasi AI', 'Desain responsif untuk perangkat seluler dan desktop']],
+  'bengkel-wahyu-putra': [
+    'Sistem manajemen order bengkel bubut dengan pemesanan online dan pelacakan status.',
+    'Bengkel Wahyu Putra adalah sistem pengelolaan order bengkel bubut dengan fitur pemesanan layanan secara online dan pelacakan status pengerjaan.',
+    [
+      'Halaman utama berisi informasi layanan dan formulir kontak',
+      'Dasbor admin untuk mengelola jadwal, pelanggan, dan order',
+      'Portal pelanggan untuk melihat riwayat perbaikan dan membuat janji',
+      'Tampilan responsif di ponsel dan desktop',
+    ],
+  ],
+  'kopi-iot': [
+    'Sistem IoT bagi penjual kopi untuk memantau dan mengelola volume ampas kopi.',
+    'Kopi IoT adalah sistem pengelolaan ampas kopi berbasis Internet of Things. Sistem ini membantu penjual kopi memantau volume ampas dan mengirim notifikasi ke kurir pengangkut saat siap diambil.',
+    [
+      'Pemantauan volume ampas kopi berbasis IoT',
+      'Notifikasi real-time untuk kurir pengangkut saat ampas siap diambil',
+      'Dasbor admin untuk mengelola data penjual kopi dan kurir pengangkut',
+      'Antarmuka responsif di layar ponsel dan desktop',
+    ],
+  ],
+  sidowaras: [
+    'Situs informasi dan panduan Indeks Massa Tubuh (IMT) serta BMR bagi warga Sidoarjo.',
+    'SidoWaras, singkatan dari “Sidoarjo Waras”, adalah situs panduan berat badan dan kesehatan bagi masyarakat Sidoarjo untuk memahami Indeks Massa Tubuh (IMT) dan kebutuhan kalori harian (BMR).',
+    [
+      'Kalkulator interaktif untuk menghitung IMT dan BMR',
+      'Rekomendasi pola hidup sehat berdasarkan hasil IMT dan BMR',
+      'Konten edukasi seputar gaya hidup sehat',
+      'Tata letak responsif untuk perangkat seluler maupun desktop',
+    ],
+  ],
+  aturuang: [
+    'Situs edukasi keuangan untuk membantu anak muda menyusun anggaran secara mandiri.',
+    'AturUang adalah situs edukasi pengelolaan keuangan dan anggaran yang membantu anak muda mengatur finansial secara mandiri dan praktis sesuai gaya hidup digital.',
+    [
+      'Alat penyusunan anggaran interaktif',
+      'Penetapan dan pelacakan target keuangan',
+      'Materi edukasi literasi keuangan',
+      'Tampilan adaptif untuk ponsel dan desktop',
+    ],
+  ],
+  movinfo: [
+    'Situs katalog informasi yang menyajikan detail film dan serial TV terbaru.',
+    'MovInfo adalah situs informasi seputar film dan serial TV terbaru, lengkap dengan daftar pemeran, kru, sinopsis cerita, dan ulasan pengguna.',
+    [
+      'Pencarian dan filter judul secara interaktif',
+      'Detail lengkap film dan serial TV',
+      'Ulasan serta peringkat dari pengguna',
+      'Nyaman diakses lewat browser ponsel maupun desktop',
+    ],
+  ],
+  'the-news': [
+    'Portal berita yang menyajikan kabar terkini dan artikel dari berbagai topik.',
+    'The News adalah portal berita yang memuat kabar terkini dan artikel seputar politik, teknologi, olahraga, hiburan, dan topik lainnya.',
+    [
+      'Pembaruan kabar terkini dan notifikasi',
+      'Pengelompokan artikel berdasarkan kategori',
+      'Pencarian untuk menemukan topik berita tertentu',
+      'Tampilan rapi di layar ponsel maupun desktop',
+    ],
+  ],
+  'spentaru-archive': [
+    'Arsip digital untuk menyimpan dan mengelola dokumen historis SMP Negeri 1 Waru.',
+    'Spentaru Archive adalah platform arsip digital untuk menyimpan, mencari, dan mengelola dokumen serta catatan historis SMP Negeri 1 Waru.',
+    [
+      'Sistem login dengan kontrol akses berbasis peran',
+      'Unggah dan pengelolaan dokumen oleh administrator',
+      'Fitur pencarian dan filter untuk menemukan arsip',
+      'Pengenalan gambar AI untuk pengelompokan dokumen',
+      'Mendukung akses dari perangkat seluler dan desktop',
+    ],
+  ],
+  digitalance: [
+    'Marketplace web bagi siswa SMK Telkom Sidoarjo untuk menjual karya dan jasa digital.',
+    'Digitalance adalah marketplace berbasis web untuk SMK Telkom Sidoarjo yang memfasilitasi siswa menampilkan dan menjual produk maupun layanan digital sejak dini.',
+    [
+      'Registrasi dan autentikasi pengguna',
+      'Etalase keahlian dan portofolio siswa',
+      'Marketplace untuk jual beli produk dan jasa digital',
+      'Dasbor admin untuk mengelola pengguna, produk, dan transaksi',
+      'Tampilan responsif untuk browser ponsel dan desktop',
+    ],
+  ],
+  'samling-ai': [
+    'Platform pengelolaan sampah berbasis analitik data dan machine learning untuk rute angkut.',
+    'Samling AI, singkatan dari “Sampah Lingkungan”, adalah platform pengelolaan sampah berbasis analitik data dan machine learning untuk memprediksi pola timbulan sampah serta menyusun rute pengangkutan.',
+    [
+      'Registrasi dan autentikasi pengguna',
+      'Dasbor admin untuk memantau prediksi timbulan sampah',
+      'Rekomendasi rute pengangkutan berdasarkan pola sampah',
+      'Chatbot untuk pelaporan kendala angkut sampah dan masukan warga',
+      'Akses responsif dari perangkat seluler maupun desktop',
+    ],
+  ],
+  'samling-ai-driver': [
+    'Aplikasi web (PWA) khusus ponsel untuk pengemudi armada sampah dengan panduan rute AI.',
+    'Samling AI Driver adalah aplikasi web (PWA) khusus ponsel untuk pengemudi armada sampah di ekosistem Samling AI, yang menampilkan panduan rute navigasi real-time dari backend AI.',
+    [
+      'Login dan autentikasi pengemudi',
+      'Panduan rute real-time berdasarkan rekomendasi AI',
+      'Berjalan responsif di ponsel maupun desktop',
+    ],
+  ],
 };
 
 const achievementText = {
-  'ico-2025': ['Olimpiade Kode Internasional 2025 - Pengembangan Web', 'Juara 3', 'Meraih juara 3 pada kategori Pengembangan Web di International Code Olympiad 2025, dengan kemampuan logika komputasi dan pengembangan frontend.'],
-  'lks-sda-2026': ['LKS Teknologi Web 2026 - Sidoarjo', 'Juara 1', 'Meraih juara 1 pada kompetisi LKS Teknologi Web tingkat Kabupaten Sidoarjo dalam bidang pengembangan web frontend dan backend.'],
-  'lks-jatim-2026': ['LKS Teknologi Web 2026 - Jawa Timur', 'Juara 2', 'Meraih juara 2 pada LKS Teknologi Web tingkat provinsi Jawa Timur bersama peserta dari berbagai kabupaten dan kota.'],
-  'ai-open-2026': ['AI Open Innovation Challenge 2026', 'Juara 2', 'Meraih juara 2 dalam AI Open Innovation Challenge 2026.'],
+  'ico-2025': [
+    'International Code Olympiad 2025 - Web Development',
+    'Juara 3',
+    'Meraih juara 3 kategori Web Development di International Code Olympiad 2025 lewat penguasaan logika komputasi dan pengembangan frontend.',
+  ],
+  'lks-sda-2026': [
+    'LKS Web Technologies 2026 - Sidoarjo',
+    'Juara 1',
+    'Meraih juara 1 LKS Web Technologies tingkat Kabupaten Sidoarjo dalam pengembangan web frontend dan backend.',
+  ],
+  'lks-jatim-2026': [
+    'LKS Web Technologies 2026 - Jawa Timur',
+    'Juara 2',
+    'Meraih juara 2 LKS Web Technologies tingkat Provinsi Jawa Timur, bersaing dengan perwakilan pelajar dari berbagai kabupaten dan kota.',
+  ],
+  'ai-open-2026': [
+    'AI Open Innovation Challenge 2026',
+    'Juara 2',
+    'Meraih juara 2 sektor Waste Management pada AI Open Innovation Challenge 2026 oleh President University (Excellence Scholarship).',
+  ],
 };
 
 const experienceText = {
-  'exp-1': ['Siswa SMK Telkom Sidoarjo', 'Siswa', 'Sedang menempuh pendidikan vokasi Sistem Informasi, Jaringan, dan Aplikasi (SIJA), dengan fokus pada pengembangan web dan praktik DevOps.'],
-  'exp-2': ['Magang Frontend Developer', 'Proyek Industri DTP', 'Mengembangkan dan memelihara situs arsip sekolah, menerapkan desain responsif, dan meningkatkan performa.'],
+  'exp-1': [
+    'Siswa Jurusan SIJA',
+    'Pendidikan Vokasi',
+    'Menempuh pendidikan vokasi Sistem Informasi, Jaringan, dan Aplikasi (SIJA) dengan fokus pengembangan web dan praktik DevOps.',
+  ],
+  'exp-2': [
+    'Magang Frontend Developer',
+    'Proyek Industri DTP',
+    'Mengembangkan dan memelihara situs arsip sekolah, menerapkan desain responsif, dan meningkatkan performa.',
+  ],
 };
 
 export function localizeProject(project, language) {
   const translated = projectText[project.id];
   if (language !== 'id' || !translated) return project;
-  const role = project.role?.replace('Fullstack Developer', 'Pengembang Fullstack').replace('Frontend Developer', 'Pengembang Frontend').replace('Backend Developer', 'Pengembang Backend').replace('Web Developer', 'Pengembang Web').replace('Idea & Pengembang Web', 'Ide dan Pengembang Web');
+  const role = project.role?.replace('Idea & Web Developer', 'Ide & Web Developer');
   return { ...project, shortDescription: translated[0], description: translated[1], features: translated[2], role };
 }
 
@@ -46,11 +162,11 @@ export function localizeProfile(profile, language) {
   if (language !== 'id') return profile;
   return {
     ...profile,
-    professionalTitle: 'Pengembang Web Fullstack',
-    secondaryTitle: 'Tertarik pada DevOps (sedang belajar)',
+    professionalTitle: 'Fullstack Web Developer',
+    secondaryTitle: 'Sedang mendalami DevOps',
     location: 'Sidoarjo, Jawa Timur, Indonesia',
-    shortBio: 'Membangun aplikasi web modern.',
-    longBio: 'Developer yang berfokus pada pembuatan perangkat lunak yang mudah dikembangkan, berkinerja baik, dan terawat.',
+    shortBio: 'Membangun aplikasi web dari frontend hingga backend.',
+    longBio: 'Developer yang berfokus membangun aplikasi web yang rapi, cepat, dan mudah dipelihara.',
     availabilityStatus: 'Pelajar Aktif',
   };
 }
