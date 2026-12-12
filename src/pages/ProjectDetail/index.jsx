@@ -6,13 +6,17 @@ import EmptyState from '../../components/common/EmptyState';
 import PageTransition from '../../components/common/PageTransition';
 import Button from '../../components/ui/Button';
 import IconResolver from '../../components/common/IconResolver';
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeProject } from '../../data/localizedContent';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const { language, t } = useLanguage();
 
-  const project = useMemo(() => {
+  const projectData = useMemo(() => {
     return projectsData.find((p) => p.slug === slug);
   }, [slug]);
+  const project = projectData ? localizeProject(projectData, language) : null;
 
   // Handle case where project is not found
   if (!project) {
@@ -20,9 +24,9 @@ export default function ProjectDetail() {
       <PageTransition>
         <div className="flex flex-col items-center justify-center min-h-[60vh]">
           <EmptyState
-            title="Project Not Found"
-            message={`We couldn't find a project matching the address "/projects/${slug}". It may have been moved or deleted.`}
-            actionLabel="Back to Projects"
+            title={t('project.notFound')}
+            message={t('project.notFoundMessage', { slug })}
+            actionLabel={t('project.back')}
             onAction={() => window.location.replace('/projects')}
           />
         </div>
@@ -66,7 +70,7 @@ export default function ProjectDetail() {
           className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-primary transition-colors mb-4 group"
         >
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-          Back to Projects
+          {t('project.back')}
         </Link>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-4">
@@ -81,7 +85,7 @@ export default function ProjectDetail() {
             {/* Status Badge */}
             <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColorClass(project.status)}`}>
               {getStatusIcon(project.status)}
-              <span>{project.status}</span>
+              <span>{language === 'id' && project.status === 'Finished' ? 'Selesai' : language === 'id' && project.status === 'Ongoing' ? 'Berjalan' : language === 'id' && project.status === 'Archived' ? 'Diarsipkan' : project.status}</span>
             </div>
           </div>
         </div>
@@ -102,7 +106,7 @@ export default function ProjectDetail() {
 
         {/* Description */}
         <div className="bg-surface border-2 border-border border-dashed hover:border-primary/50 transition p-6">
-          <h2 className="text-lg font-bold text-text-main mb-3">Project Overview</h2>
+          <h2 className="text-lg font-bold text-text-main mb-3">{t('project.overview')}</h2>
           <p className="text-text-muted leading-relaxed text-sm whitespace-pre-line">
             {project.description}
           </p>
@@ -111,7 +115,7 @@ export default function ProjectDetail() {
         {/* Features list */}
         {project.features && project.features.length > 0 && (
           <div className="bg-surface border-2 border-border border-dashed hover:border-primary/50 transition p-6">
-            <h2 className="text-lg font-bold text-text-main mb-4">Key Features</h2>
+            <h2 className="text-lg font-bold text-text-main mb-4">{t('project.features')}</h2>
             <ul className="space-y-3">
               {project.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5 text-sm text-text-muted leading-relaxed">
@@ -126,7 +130,7 @@ export default function ProjectDetail() {
         {/* Technologies list */}
         {project.technologies && project.technologies.length > 0 && (
           <div className="bg-surface border-2 border-border border-dashed hover:border-primary/50 transition p-6">
-            <h2 className="text-lg font-bold text-text-main mb-4">Technologies Used</h2>
+            <h2 className="text-lg font-bold text-text-main mb-4">{t('project.technologies')}</h2>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span
@@ -149,7 +153,7 @@ export default function ProjectDetail() {
               variant="primary"
             >
               <ExternalLink size={16} />
-              Live Demo
+              {t('project.liveDemo')}
             </Button>
           )}
           
@@ -161,7 +165,7 @@ export default function ProjectDetail() {
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
               </svg>
-              GitHub Repository
+              {t('project.sourceCode')}
             </Button>
           )}
         </div>

@@ -1,9 +1,11 @@
 import { ExternalLink, Calendar, Award, Download } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
 
 export default function CertificateCard({ certificate }) {
+  const { language, t } = useLanguage();
   const formatDate = (dateString) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    return date.toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { month: 'long', year: 'numeric' });
   };
 
   const getDownloadUrl = (url) => {
@@ -54,7 +56,7 @@ export default function CertificateCard({ certificate }) {
 
         {certificate.category && (
           <span className="absolute right-3 top-3 rounded-full border border-primary/30 bg-background/80 px-2.5 py-1 text-xs font-semibold text-primary backdrop-blur-sm">
-            {certificate.category}
+            {language === 'id' ? ({ 'Bootcamps & Courses': t('category.bootcamps'), 'Competition Participation': t('category.competitions'), 'Seminars & Workshops': t('category.seminars') }[certificate.category] || certificate.category) : certificate.category}
           </span>
         )}
       </div>
@@ -84,9 +86,9 @@ export default function CertificateCard({ certificate }) {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-hover transition-colors"
-              aria-label={`Download PDF certificate for ${certificate.title}`}
+              aria-label={t('certificates.downloadLabel', { title: certificate.title })}
             >
-              Download PDF <Download size={12} />
+              {t('certificates.download')} <Download size={12} />
             </a>
           ) : <div />}
 
@@ -96,9 +98,9 @@ export default function CertificateCard({ certificate }) {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-hover transition-colors"
-              aria-label={`Verify credential for ${certificate.title}`}
+              aria-label={t('certificates.verifyLabel', { title: certificate.title })}
             >
-              Verify <ExternalLink size={12} />
+              {t('certificates.verify')} <ExternalLink size={12} />
             </a>
           )}
         </div>

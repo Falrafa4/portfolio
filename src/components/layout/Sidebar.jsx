@@ -2,19 +2,21 @@ import { NavLink } from "react-router";
 import { ChevronRight } from "lucide-react";
 import clsx from "clsx";
 import { navItems } from "../../constants/navigation";
+import { useLanguage } from "../../hooks/useLanguage";
 
 export default function Sidebar({ className = "", onNavigate }) {
+  const { t } = useLanguage();
   return (
     <aside
       className={clsx(
         "w-64 bg-sidebar/80 dark:bg-sidebar/50 border-r border-border flex flex-col select-none",
         className,
       )}
-      aria-label="Explorer sidebar"
+      aria-label={t('nav.sidebar')}
     >
       <div className="py-2">
         <div className="px-3 py-1.5 flex items-center text-xs font-semibold text-text-muted">
-          <ChevronRight size={14} className="mr-1" /> Quick Access
+          <ChevronRight size={14} className="mr-1" /> {t('nav.quickAccess')}
         </div>
         <nav className="flex flex-col px-2 space-y-1 mt-1">
           {navItems.map((item) => (
@@ -39,7 +41,7 @@ export default function Sidebar({ className = "", onNavigate }) {
                       isActive ? "text-primary" : "text-text-muted",
                     )}
                   />
-                  <span>{item.label}</span>
+                  <span>{t(item.labelKey)}</span>
                 </>
               )}
             </NavLink>

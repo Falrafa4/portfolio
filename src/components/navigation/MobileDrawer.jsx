@@ -1,8 +1,10 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import Sidebar from '../layout/Sidebar';
+import { useLanguage } from '../../hooks/useLanguage';
 
 export default function MobileDrawer({ isOpen, onClose }) {
+  const { t } = useLanguage();
   return (
     <AnimatePresence>
       {isOpen && (
@@ -28,10 +30,11 @@ export default function MobileDrawer({ isOpen, onClose }) {
           >
             <div className="h-10 flex items-center justify-between px-4 border-b border-border bg-surface">
               <span className="text-sm font-semibold text-text-main">
-                Navigation
+                {t('nav.navigation')}
               </span>
               <button
                 onClick={onClose}
+                aria-label={t('menu.close')}
                 className="p-1.5 rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-text-muted transition-colors"
               >
                 <X size={16} />

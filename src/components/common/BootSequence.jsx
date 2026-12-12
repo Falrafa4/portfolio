@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { User } from 'lucide-react';
 import profileData from '../../data/profile.json';
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeProfile } from '../../data/localizedContent';
 
 export default function BootSequence({ onComplete }) {
+  const { language } = useLanguage();
+  const profile = localizeProfile(profileData, language);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
@@ -25,8 +29,8 @@ export default function BootSequence({ onComplete }) {
         {/* Profile Image / Avatar */}
         {profileData.profileImage ? (
           <img
-            src={profileData.profileImage}
-            alt={profileData.fullName}
+            src={profile.profileImage}
+            alt={profile.fullName}
             className="w-24 h-24 rounded-full border-2 border-primary/20 dark:border-white/20 object-cover shadow-xl mb-4"
           />
         ) : (
@@ -36,8 +40,8 @@ export default function BootSequence({ onComplete }) {
         )}
 
         {/* Name and Professional Title */}
-        <h2 className="text-2xl font-bold mb-1 text-text-main drop-shadow-sm">{profileData.fullName || 'Welcome'}</h2>
-        <p className="text-sm text-text-muted mb-6">{profileData.professionalTitle || 'Guest User'}</p>
+        <h2 className="text-2xl font-bold mb-1 text-text-main drop-shadow-sm">{profile.fullName || (language === 'id' ? 'Selamat datang' : 'Welcome')}</h2>
+        <p className="text-sm text-text-muted mb-6">{profile.professionalTitle || (language === 'id' ? 'Pengunjung' : 'Guest User')}</p>
 
         {/* Subtle Loading Dots */}
         <div className="flex items-center gap-1">

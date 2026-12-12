@@ -1,8 +1,13 @@
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeExperience } from '../../data/localizedContent';
+
 export default function ExperienceItem({ experience }) {
+  const { language, t } = useLanguage();
+  const content = localizeExperience(experience, language);
   const formatDate = (dateString) => {
-    if (!dateString) return 'Present';
+    if (!dateString) return t('common.present');
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    return date.toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { month: 'short', year: 'numeric' });
   };
 
   return (
@@ -10,18 +15,18 @@ export default function ExperienceItem({ experience }) {
       <div className="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-background"></div>
       
       <div className="mb-1 flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
-        <h3 className="text-lg font-semibold text-text-main">{experience.title}</h3>
+        <h3 className="text-lg font-semibold text-text-main">{content.title}</h3>
         <span className="text-sm text-text-muted font-mono mt-1 sm:mt-0">
-          {formatDate(experience.startDate)} - {experience.current ? 'Present' : formatDate(experience.endDate)}
+          {formatDate(experience.startDate)} - {experience.current ? t('common.present') : formatDate(experience.endDate)}
         </span>
       </div>
       
       <div className="text-sm font-medium text-primary mb-3">
-        {experience.organization} <span className="text-text-muted font-normal mx-1">•</span> {experience.type}
+        {experience.organization} <span className="text-text-muted font-normal mx-1">•</span> {content.type}
       </div>
       
       <p className="text-sm text-text-muted mb-3 leading-relaxed">
-        {experience.description}
+        {content.description}
       </p>
       
       {experience.technologies && experience.technologies.length > 0 && (

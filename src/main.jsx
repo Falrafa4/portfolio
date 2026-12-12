@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router';
 import './index.css';
 import { SearchProvider } from './context/SearchProvider.jsx';
 import { ThemeProvider } from './context/ThemeProvider.jsx';
+import { LanguageProvider } from './context/LanguageProvider.jsx';
 import App from './App.jsx';
 import ScrollToTop from './utils/ScrollToTop.jsx';
 
@@ -12,9 +13,11 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <ScrollToTop />
       <ThemeProvider>
-        <SearchProvider>
-          <App />
-        </SearchProvider>
+        <LanguageProvider>
+          <SearchProvider>
+            <App />
+          </SearchProvider>
+        </LanguageProvider>
       </ThemeProvider>
     </BrowserRouter>
   </StrictMode>

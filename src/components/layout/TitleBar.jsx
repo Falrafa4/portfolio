@@ -1,16 +1,19 @@
 import { Minus, Square, X } from "lucide-react";
 import ThemeToggle from "../common/ThemeToggle";
 import { Link } from "react-router";
+import LanguageToggle from "../common/LanguageToggle";
+import { useLanguage } from "../../hooks/useLanguage";
 
 export default function TitleBar({ onMenuClick }) {
+  const { t } = useLanguage();
   return (
-    <header className="flex h-10 items-center justify-between border-b border-border bg-transparent px-2 select-none sm:h-11" role="banner">
+    <header className="flex h-12 items-center justify-between border-b border-border bg-transparent px-2 select-none sm:h-16" role="banner">
       <div className="flex items-center gap-3">
         {/* Mobile Menu Button - Only visible on small screens */}
         <button
           onClick={onMenuClick}
           className="md:hidden p-1.5 rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
-          aria-label="Open navigation menu"
+          aria-label={t('menu.open')}
         >
           <svg
             width="16"
@@ -36,6 +39,7 @@ export default function TitleBar({ onMenuClick }) {
       </div>
 
       <div className="flex items-center h-full gap-1">
+        <LanguageToggle />
         <ThemeToggle />
 
         {/* Window Controls - Decorative */}

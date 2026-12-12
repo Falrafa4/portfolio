@@ -9,13 +9,19 @@ import LoadingSkeleton from '../components/common/LoadingSkeleton';
 import BottomNavbar from '../components/navigation/BottomNavbar';
 import { AnimatePresence } from 'framer-motion';
 import clsx from 'clsx';
+import { useLanguage } from '../hooks/useLanguage';
 
 export default function ExplorerLayout() {
+  const { language } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
     return localStorage.getItem('sidebar_open') === 'true';
   });
   const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);

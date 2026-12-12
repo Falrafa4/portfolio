@@ -2,25 +2,27 @@ import { Mail, FileText, Download, ExternalLink } from 'lucide-react';
 import contactsData from '../../data/contacts.json';
 import PageTransition from '../../components/common/PageTransition';
 import Button from '../../components/ui/Button';
+import { useLanguage } from '../../hooks/useLanguage';
 
 export default function Contact() {
+  const { t } = useLanguage();
   return (
     <PageTransition>
       <div className="max-w-3xl mx-auto pb-12">
         {/* Header */}
         <div className="mb-8 border-b border-border pb-4">
           <h1 className="text-3xl font-bold text-text-main flex items-center gap-2">
-            Contact
+            {t('nav.contact')}
           </h1>
           <p className="text-text-muted mt-1 text-sm">
-            Get in touch or download my professional credentials.
+            {t('contact.description')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Contact info list */}
           <div className="flex flex-col gap-6">
-            <h2 className="text-lg font-bold text-text-main">Channels</h2>
+            <h2 className="text-lg font-bold text-text-main">{t('contact.channels')}</h2>
             
             {/* Email Card */}
             {contactsData.email && (
@@ -54,7 +56,7 @@ export default function Contact() {
                 </div>
                 <div className="min-w-0">
                   <span className="block text-xs text-text-muted font-medium">GitHub</span>
-                  <span className="block text-sm font-semibold text-text-main truncate">GitHub Profile</span>
+                  <span className="block text-sm font-semibold text-text-main truncate">{t('contact.githubProfile')}</span>
                 </div>
                 <ExternalLink size={14} className="text-text-muted ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
@@ -75,7 +77,7 @@ export default function Contact() {
                 </div>
                 <div className="min-w-0">
                   <span className="block text-xs text-text-muted font-medium">LinkedIn</span>
-                  <span className="block text-sm font-semibold text-text-main truncate">LinkedIn Profile</span>
+                  <span className="block text-sm font-semibold text-text-main truncate">{t('contact.linkedinProfile')}</span>
                 </div>
                 <ExternalLink size={14} className="text-text-muted ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
@@ -84,7 +86,7 @@ export default function Contact() {
 
           {/* Credentials / Download */}
           <div className="flex flex-col gap-6">
-            <h2 className="text-lg font-bold text-text-main">Documents</h2>
+            <h2 className="text-lg font-bold text-text-main">{t('contact.documents')}</h2>
 
             {/* CV Card */}
             {contactsData.cvUrl && (
@@ -94,9 +96,9 @@ export default function Contact() {
                     <FileText size={24} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-text-main">Curriculum Vitae</h3>
+                    <h3 className="text-sm font-semibold text-text-main">{t('contact.cvTitle')}</h3>
                     <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                      Download my updated CV to view my complete academic background and job qualifications.
+                      {t('contact.cvDescription')}
                     </p>
                   </div>
                 </div>
@@ -107,7 +109,7 @@ export default function Contact() {
                   className="mt-2 w-full"
                 >
                   <Download size={16} />
-                  Download CV
+                  {t('contact.downloadCv')}
                 </Button>
               </div>
             )}

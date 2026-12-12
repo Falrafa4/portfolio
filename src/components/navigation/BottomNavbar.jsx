@@ -2,8 +2,10 @@ import { NavLink } from "react-router";
 import { navItems } from "../../constants/navigation";
 import { motion } from "framer-motion";
 import clsx from "clsx";
+import { useLanguage } from "../../hooks/useLanguage";
 
 export default function BottomNavbar({ isSidebarOpen }) {
+  const { t } = useLanguage();
   return (
     <motion.nav
       initial={{ y: 60, x: "-50%", opacity: 0 }}
@@ -15,7 +17,7 @@ export default function BottomNavbar({ isSidebarOpen }) {
         isSidebarOpen ? "md:hidden" : "flex",
       )}
       role="navigation"
-      aria-label="Bottom dock navigation"
+      aria-label={t('nav.bottom')}
     >
       {navItems.map((item) => (
         <NavLink
@@ -41,7 +43,7 @@ export default function BottomNavbar({ isSidebarOpen }) {
 
               {/* Minimal Tooltip on Hover */}
               <span className="absolute bottom-14 opacity-0 scale-95 pointer-events-none group-active:opacity-100 group-active:scale-100 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 ease-out px-2.5 py-1 rounded-md text-xs font-semibold bg-[#1f2937] text-white border border-[#374151] dark:bg-[#f9fafb] dark:text-[#111827] dark:border-[#e5e7eb] shadow-md whitespace-nowrap">
-                {item.label}
+                {t(item.labelKey)}
               </span>
             </>
           )}

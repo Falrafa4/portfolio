@@ -5,6 +5,7 @@ import CertificateCard from '../../components/cards/CertificateCard';
 import EmptyState from '../../components/common/EmptyState';
 import PageTransition from '../../components/common/PageTransition';
 import certificatesData from '../../data/certificates.json';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,6 +31,7 @@ const defaultCategories = [
 
 export default function Certificates() {
   const { searchQuery, setSearchQuery } = useSearch();
+  const { language, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState(allCategory);
 
   const categories = useMemo(() => {
@@ -60,7 +62,9 @@ export default function Certificates() {
 
     // 3. Sort: Newest first (by issueDate)
     return result.sort((a, b) => new Date(b.issueDate) - new Date(a.issueDate));
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, language]);
+
+  const categoryLabel = (category) => language === 'id' ? ({ All: t('projects.all'), 'Bootcamps & Courses': t('category.bootcamps'), 'Competition Participation': t('category.competitions'), 'Seminars & Workshops': t('category.seminars') }[category] || category) : category;
 
   return (
     <PageTransition>
@@ -69,22 +73,22 @@ export default function Certificates() {
         <div className="mb-6 border-b border-border pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-text-main flex items-center gap-2">
-              Certificates
+              {t('nav.certificates')}
             </h1>
             <p className="text-text-muted mt-1 text-sm">
-              Professional certifications and training credentials.
+              {t('certificates.description')}
             </p>
           </div>
           
           {(searchQuery || activeCategory !== allCategory) && (
             <div className="text-xs text-text-muted self-end sm:self-center font-mono">
-              Showing {filteredAndSortedCertificates.length} of {certificatesData.length} certificates
+              {t('certificates.count', { shown: filteredAndSortedCertificates.length, total: certificatesData.length })}
             </div>
           )}
         </div>
 
         {/* Category Filters */}
-        <div className="mb-6 overflow-x-auto pb-1" role="tablist" aria-label="Filter certificates by category">
+        <div className="mb-6 overflow-x-auto pb-1" role="tablist" aria-label={t('certificates.filter')}>
           <div className="flex min-w-max gap-2">
             {categories.map((category) => {
               const isActive = activeCategory === category;
@@ -102,7 +106,7 @@ export default function Certificates() {
                       : 'border-border bg-surface text-text-muted hover:border-primary/50 hover:text-primary'
                   }`}
                 >
-                  {category}
+                  {categoryLabel(category)}
                 </button>
               );
             })}
@@ -112,13 +116,13 @@ export default function Certificates() {
         {/* Main Grid or Empty State */}
         {filteredAndSortedCertificates.length === 0 ? (
           <EmptyState
-            title="No certificates match your filters"
+            title={t('certificates.emptyTitle')}
             message={
               searchQuery
-                ? `We couldn't find any certificates matching "${searchQuery}" in ${activeCategory}. Try another search or category.`
-                : `There are no certificates in ${activeCategory} yet. Try another category.`
+                ? t('certificates.emptySearch', { query: searchQuery, category: categoryLabel(activeCategory) })
+                : t('certificates.emptyCategory', { category: categoryLabel(activeCategory) })
             }
-            actionLabel={searchQuery ? 'Clear Search' : 'Show All'}
+            actionLabel={searchQuery ? t('search.clear') : t('filter.showAll')}
             onAction={() => {
               setSearchQuery('');
               setActiveCategory(allCategory);

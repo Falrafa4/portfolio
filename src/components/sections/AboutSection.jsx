@@ -1,7 +1,11 @@
 import { Mail, MapPin, User } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeProfile } from '../../data/localizedContent';
 
 export default function AboutSection({ profile }) {
+  const { language, t } = useLanguage();
   if (!profile) return null;
+  const content = localizeProfile(profile, language);
 
   return (
     <section className="mb-14">
@@ -14,7 +18,7 @@ export default function AboutSection({ profile }) {
                 {profile.profileImage ? (
                   <img
                     src={profile.profileImage}
-                    alt={profile.fullName}
+                    alt={content.fullName}
                     loading="lazy"
                     className="h-52 w-52 rounded-[1.25rem] object-cover sm:h-60 sm:w-60 lg:h-64 lg:w-64"
                   />
@@ -22,7 +26,7 @@ export default function AboutSection({ profile }) {
                   <div className="flex h-52 w-52 flex-col items-center justify-center rounded-[1.25rem] border border-border bg-background sm:h-60 sm:w-60 lg:h-64 lg:w-64">
                     <User size={42} className="mb-3 text-text-muted" />
                     <span className="text-xs font-medium uppercase tracking-[0.2em] text-text-muted">
-                      No Image
+                      {t('common.noImage')}
                     </span>
                   </div>
                 )}
@@ -30,7 +34,7 @@ export default function AboutSection({ profile }) {
                 {profile.availabilityStatus && (
                   <div className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-text-main shadow-lg sm:left-auto sm:right-4 sm:translate-x-0">
                     <span className="h-2.5 w-2.5 rounded-full bg-green-500 shadow-[0_0_0_4px_rgba(34,197,94,0.16)]" />
-                    {profile.availabilityStatus}
+                    {content.availabilityStatus}
                   </div>
                 )}
               </div>
@@ -39,35 +43,35 @@ export default function AboutSection({ profile }) {
 
           <div className="text-center lg:text-left">
             <h2 className="text-3xl font-black leading-tight tracking-tight text-text-main sm:text-4xl lg:text-5xl">
-              {profile.fullName}
+              {content.fullName}
             </h2>
 
             <div className="mt-4 flex flex-col items-center gap-2 lg:items-start">
               <p className="text-lg font-bold text-primary sm:text-xl">
-                {profile.professionalTitle}
+                {content.professionalTitle}
               </p>
-              {profile.secondaryTitle && (
+              {content.secondaryTitle && (
                 <p className="text-sm font-medium text-text-muted sm:text-base">
-                  {profile.secondaryTitle}
+                  {content.secondaryTitle}
                 </p>
               )}
             </div>
 
             <p className="mx-auto mt-5 max-w-2xl whitespace-pre-wrap text-base leading-8 text-text-muted lg:mx-0">
-              {profile.longBio || profile.shortBio}
+              {content.longBio || content.shortBio}
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3 text-sm text-text-muted lg:justify-start">
-              {profile.location && (
+              {content.location && (
                 <div className="flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2">
                   <MapPin size={15} className="text-primary" />
-                  <span>{profile.location}</span>
+                  <span>{content.location}</span>
                 </div>
               )}
-              {profile.email && (
+              {content.email && (
                 <div className="flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2">
                   <Mail size={15} className="text-primary" />
-                  <span>{profile.email}</span>
+                  <span>{content.email}</span>
                 </div>
               )}
             </div>

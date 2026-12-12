@@ -5,6 +5,8 @@ import ProjectCard from '../../components/cards/ProjectCard';
 import EmptyState from '../../components/common/EmptyState';
 import PageTransition from '../../components/common/PageTransition';
 import projectsData from '../../data/projects.json';
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeProject } from '../../data/localizedContent';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -25,6 +27,7 @@ const allCategory = 'All';
 
 export default function Projects() {
   const { searchQuery, setSearchQuery } = useSearch();
+  const { language, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState(allCategory);
 
   const categories = useMemo(() => {
@@ -47,9 +50,10 @@ export default function Projects() {
     if (searchQuery.trim() !== '') {
       const query = searchQuery.toLowerCase().trim();
       result = result.filter((project) => {
-        const matchTitle = project.title?.toLowerCase().includes(query);
-        const matchDesc = project.description?.toLowerCase().includes(query) || 
-                          project.shortDescription?.toLowerCase().includes(query);
+        const content = localizeProject(project, language);
+        const matchTitle = content.title?.toLowerCase().includes(query);
+        const matchDesc = content.description?.toLowerCase().includes(query) ||
+                          content.shortDescription?.toLowerCase().includes(query);
         const matchTech = project.technologies?.some((tech) =>
           tech.toLowerCase().includes(query)
         );
@@ -66,7 +70,9 @@ export default function Projects() {
       if (a.featured === b.featured) return 0;
       return a.featured ? -1 : 1;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, language]);
+
+  const categoryLabel = (category) => category === allCategory ? t('projects.all') : category;
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -80,22 +86,22 @@ export default function Projects() {
         <div className="mb-6 border-b border-border pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-text-main flex items-center gap-2">
-              Projects
+              {t('nav.projects')}
             </h1>
             <p className="text-text-muted mt-1 text-sm">
-              Explore my work and personal development projects.
+              {t('projects.description')}
             </p>
           </div>
           
           {(searchQuery || activeCategory !== allCategory) && (
             <div className="text-xs text-text-muted self-end sm:self-center font-mono">
-              Showing {filteredAndSortedProjects.length} of {projectsData.length} projects
+              {t('projects.count', { shown: filteredAndSortedProjects.length, total: projectsData.length })}
             </div>
           )}
         </div>
 
         {/* Category Filters */}
-        <div className="mb-6 overflow-x-auto pb-1" role="tablist" aria-label="Filter projects by category">
+        <div className="mb-6 overflow-x-auto pb-1" role="tablist" aria-label={t('projects.filter')}>
           <div className="flex min-w-max gap-2">
             {categories.map((category) => {
               const isActive = activeCategory === category;
@@ -113,7 +119,7 @@ export default function Projects() {
                       : 'border-border bg-surface text-text-muted hover:border-primary/50 hover:text-primary'
                   }`}
                 >
-                  {category}
+                  {categoryLabel(category)}
                 </button>
               );
             })}
@@ -123,13 +129,13 @@ export default function Projects() {
         {/* Main Grid or Empty State */}
         {filteredAndSortedProjects.length === 0 ? (
           <EmptyState
-            title="No projects match your filters"
+            title={t('projects.emptyTitle')}
             message={
               searchQuery
-                ? `We couldn't find any projects matching "${searchQuery}" in ${activeCategory}. Try another search or category.`
-                : `There are no projects in ${activeCategory} yet. Try another category.`
+                ? t('projects.emptySearch', { query: searchQuery, category: categoryLabel(activeCategory) })
+                : t('projects.emptyCategory', { category: categoryLabel(activeCategory) })
             }
-            actionLabel={searchQuery ? 'Clear Search' : 'Show All'}
+            actionLabel={searchQuery ? t('search.clear') : t('filter.showAll')}
             onAction={handleResetFilters}
           />
         ) : (

@@ -1,8 +1,12 @@
 import { Link } from 'react-router';
 import clsx from 'clsx';
 import IconResolver from '../common/IconResolver';
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeProject } from '../../data/localizedContent';
 
 export default function ProjectCard({ project }) {
+  const { language, t } = useLanguage();
+  const content = localizeProject(project, language);
   const getStatusColor = (status) => {
     switch (status) {
       case 'Finished':
@@ -26,7 +30,7 @@ export default function ProjectCard({ project }) {
         {project.thumbnail ? (
           <img
             src={project.thumbnail}
-            alt={project.title}
+            alt={content.title}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -48,24 +52,24 @@ export default function ProjectCard({ project }) {
           "absolute right-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-sm",
           getStatusColor(project.status)
         )}>
-          {project.status}
+          {project.status === 'Finished' ? (language === 'id' ? 'Selesai' : 'Finished') : project.status === 'Ongoing' && language === 'id' ? 'Berjalan' : project.status === 'Archived' && language === 'id' ? 'Diarsipkan' : project.status}
         </span>
       </div>
 
       {/* Content */}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-base font-semibold text-text-main group-hover:text-primary transition-colors line-clamp-1 mb-1">
-          {project.title}
+          {content.title}
         </h3>
         
         {project.role && (
           <span className="text-xs text-primary/80 font-medium mb-2">
-            {project.role}
+            {language === 'id' ? project.role?.replace('Fullstack Developer', 'Developer Fullstack').replace('Frontend Developer', 'Developer Frontend').replace('Backend Developer', 'Developer Backend').replace('Web Developer', 'Developer Web') : content.role}
           </span>
         )}
 
         <p className="text-sm text-text-muted line-clamp-2 mb-4 leading-relaxed">
-          {project.shortDescription}
+          {content.shortDescription}
         </p>
 
         {/* Tech Tags */}
@@ -81,7 +85,7 @@ export default function ProjectCard({ project }) {
           ))}
           {project.technologies?.length > 3 && (
             <span className="text-xs text-text-muted self-center font-medium pl-1">
-              +{project.technologies.length - 3} more
+              +{project.technologies.length - 3} {t('common.more')}
             </span>
           )}
         </div>

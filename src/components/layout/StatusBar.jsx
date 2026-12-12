@@ -1,8 +1,11 @@
+import { useLanguage } from '../../hooks/useLanguage';
+
 export default function StatusBar({ itemCount = 0 }) {
+  const { t } = useLanguage();
   return (
-    <footer className="h-8 bg-transparent border-t border-border flex items-center px-4 select-none" role="contentinfo" aria-label="Status bar">
+    <footer className="h-8 bg-transparent border-t border-border flex items-center px-4 select-none" role="contentinfo" aria-label={t('status.ready')}>
       <span className="text-xs text-text-muted">
-        {itemCount} item{itemCount !== 1 ? 's' : ''}
+        {t('status.items', { count: itemCount, suffix: itemCount !== 1 ? t('status.plural') : '' })}
       </span>
       
       {/* Decorative separator */}
@@ -10,7 +13,7 @@ export default function StatusBar({ itemCount = 0 }) {
       
       <span className="text-xs text-text-muted flex items-center gap-2">
         <span className="inline-block w-2 h-2 rounded-full bg-green-500"></span>
-        Ready
+        {t('status.ready')}
       </span>
     </footer>
   );

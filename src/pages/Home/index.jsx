@@ -23,6 +23,8 @@ import skillsData from '../../data/skills.json';
 import techStackData from '../../data/tech-stack.json';
 import contactsData from '../../data/contacts.json';
 import Button from '../../components/ui/Button';
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeProfile, localizeProject, localizeExperience } from '../../data/localizedContent';
 
 const socialLinks = [
   { label: 'GitHub', href: contactsData.github, icon: Code2 },
@@ -30,27 +32,27 @@ const socialLinks = [
   { label: 'Instagram', href: contactsData.instagram, icon: Sparkles },
 ];
 
-function formatYear(date) {
-  return date ? new Date(date).getFullYear() : 'Now';
-}
-
 export default function Home() {
   const { searchQuery } = useSearch();
+  const { language, t } = useLanguage();
+  const profile = localizeProfile(profileData, language);
+  const formatYear = (date) => date ? new Date(date).getFullYear() : t('common.now');
   const query = searchQuery.trim().toLowerCase();
+  const categoryText = (category) => language === 'id' ? ({ Frontend: t('category.frontend'), Backend: t('category.backend'), Database: t('category.database'), DevOps: t('category.devops'), 'Other Tools': t('category.otherTools'), Library: t('category.library'), Framework: t('category.framework') }[category] || category) : category;
 
   const filteredSkills = useMemo(() => {
     if (!query) return skillsData;
     return skillsData.filter((skill) =>
-      `${skill.name} ${skill.category}`.toLowerCase().includes(query),
+      `${skill.name} ${categoryText(skill.category)}`.toLowerCase().includes(query),
     );
-  }, [query]);
+  }, [query, language, t]);
 
   const filteredTechStack = useMemo(() => {
     if (!query) return techStackData;
     return techStackData.filter((tech) =>
-      `${tech.name} ${tech.category}`.toLowerCase().includes(query),
+      `${tech.name} ${categoryText(tech.category)}`.toLowerCase().includes(query),
     );
-  }, [query]);
+  }, [query, language, t]);
 
   const { row1Skills, row2Skills } = useMemo(() => {
     const midpoint = Math.ceil(filteredSkills.length / 2);
@@ -60,16 +62,16 @@ export default function Home() {
     };
   }, [filteredSkills]);
 
-  const featuredProject = projectsData.find((project) => project.featured) || projectsData[0];
-  const currentExperience = experiencesData.find((experience) => experience.current) || experiencesData[0];
+  const featuredProject = localizeProject(projectsData.find((project) => project.featured) || projectsData[0], language);
+  const currentExperience = localizeExperience(experiencesData.find((experience) => experience.current) || experiencesData[0], language);
 
   if (query && filteredSkills.length === 0 && filteredTechStack.length === 0) {
     return (
       <PageTransition>
         <div className="mx-auto flex min-h-[60vh] max-w-6xl items-center justify-center">
-          <BentoCard className="max-w-lg text-center" eyebrow="Search" title="No matching skills found">
+          <BentoCard className="max-w-lg text-center" eyebrow={t('search.placeholder')} title={t('home.noSkills')}>
             <p className="text-sm leading-7 text-text-muted">
-              Try searching for another technology, category, or skill.
+              {t('home.searchTip')}
             </p>
           </BentoCard>
         </div>
@@ -83,57 +85,59 @@ export default function Home() {
         <div className="mb-7 flex items-end justify-between gap-4">
           <div>
             <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-              <User size={14} /> Personal workspace
+              <User size={14} /> {t('home.eyebrow')}
             </p>
           <h1 className="max-w-[18ch] text-3xl font-black tracking-[-0.04em] text-text-main sm:max-w-xl sm:text-5xl">
-              A developer who ships useful things.
+              {t('home.headline')}
             </h1>
           </div>
           <span className="hidden font-mono text-xs text-text-muted sm:block">/home/naufal/portfolio</span>
         </div>
 
         <div className="grid auto-rows-[minmax(170px,auto)] grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <BentoCard className="md:col-span-2 lg:col-span-2 lg:row-span-2" eyebrow="Hello, I am" interactive>
+          <BentoCard className="md:col-span-2 lg:col-span-2 lg:row-span-2" eyebrow={t('home.hello')} interactive>
             <div className="flex h-full flex-col justify-between gap-8">
               <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
                 <div className="relative shrink-0">
                   <div className="absolute -inset-2 rounded-xl bg-primary/20 blur-xl" />
                   <img
-                    src={profileData.profileImage}
-                    alt={profileData.fullName}
+                    src={profile.profileImage}
+                    alt={profile.fullName}
                     className="relative h-28 w-28 rounded-xl border border-white/30 object-cover sm:h-36 sm:w-36"
                   />
                 </div>
                 <div>
                   <h2 className="max-w-60 text-3xl font-black leading-[0.95] tracking-lighter text-text-main sm:text-4xl">
-                    {profileData.fullName}
+                    {profile.fullName}
                   </h2>
-                  <p className="mt-4 text-base font-semibold text-primary">{profileData.professionalTitle}</p>
-                  <p className="mt-1 text-sm text-text-muted">{profileData.secondaryTitle}</p>
+                  <p className="mt-4 text-base font-semibold text-primary">{profile.professionalTitle}</p>
+                  <p className="mt-1 text-sm text-text-muted">{profile.secondaryTitle}</p>
                 </div>
               </div>
-              <p className="max-w-xl text-left text-base leading-8 text-text-muted sm:text-left">{profileData.longBio}</p>
+              <p className="max-w-xl text-left text-base leading-8 text-text-muted sm:text-left">{profile.longBio}</p>
             </div>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-1" eyebrow="Based in" title={profileData.location} interactive>
+          <BentoCard className="lg:col-span-1" eyebrow={t('home.basedIn')} title={profile.location} interactive>
             <div className="flex h-full items-end justify-between gap-3">
               <MapPin className="text-primary" size={34} strokeWidth={1.5} />
-              <span className="text-right text-xs leading-5 text-text-muted">East Java<br />Indonesia</span>
+              <span className="text-right text-xs leading-5 text-text-muted">
+                {language === 'id' ? <>Jawa Timur<br />Indonesia</> : <>East Java<br />Indonesia</>}
+              </span>
             </div>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-1" eyebrow="Status" interactive accent>
+          <BentoCard className="lg:col-span-1" eyebrow={t('home.status')} interactive accent>
             <div className="flex h-full flex-col justify-between">
               <div className="flex items-center gap-2 text-sm font-semibold text-text-main">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_0_5px_rgba(52,211,153,0.14)]" />
-                {profileData.availabilityStatus}
+                {profile.availabilityStatus}
               </div>
-              <p className="mt-8 text-sm leading-6 text-text-muted">Open to learning, building, and meaningful collaborations.</p>
+              <p className="mt-8 text-sm leading-6 text-text-muted">{t('home.openTo')}</p>
             </div>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-2" eyebrow="Featured work" title={featuredProject.title} interactive>
+          <BentoCard className="lg:col-span-2" eyebrow={t('home.featured')} title={featuredProject.title} interactive>
             <Link to={`/projects/${featuredProject.slug}`} className="block">
               <div className="relative aspect-[2.4/1] overflow-hidden rounded-2xl bg-background">
                 <img
@@ -150,7 +154,7 @@ export default function Home() {
             </Link>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-2" eyebrow="Current chapter" title={currentExperience.title}>
+          <BentoCard className="lg:col-span-2" eyebrow={t('home.currentChapter')} title={currentExperience.title}>
             <div className="flex h-full flex-col justify-between gap-5">
               <div>
                 <p className="text-sm font-medium text-primary">{currentExperience.organization}</p>
@@ -163,7 +167,7 @@ export default function Home() {
             </div>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-1" eyebrow="Toolkit" title={`${filteredTechStack.length} core tools`}>
+          <BentoCard className="lg:col-span-1" eyebrow={t('home.toolkit')} title={t('home.coreTools', { count: filteredTechStack.length })}>
             <div className="flex flex-wrap gap-2">
               {filteredTechStack.map((tech) => (
                 <a
@@ -179,7 +183,7 @@ export default function Home() {
             </div>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-1" eyebrow="Connect" title="Find me online">
+          <BentoCard className="lg:col-span-1" eyebrow={t('home.connect')} title={t('home.findOnline')}>
             <div className="flex flex-wrap gap-2">
               {socialLinks.map(({ label, href, icon: Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background/70 text-text-muted transition hover:-translate-y-1 hover:border-primary/50 hover:text-primary">
@@ -193,7 +197,7 @@ export default function Home() {
             <p className="mt-4 truncate text-xs text-text-muted">{contactsData.email}</p>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-2" eyebrow="Capabilities" title="What I bring to a team">
+          <BentoCard className="lg:col-span-2" eyebrow={t('home.capabilities')} title={t('home.teamValue')}>
             <div className="flex flex-col gap-2.5 overflow-hidden py-1">
               {/* Row 1: Right to Left */}
               <div className="group relative flex overflow-hidden">
@@ -235,14 +239,14 @@ export default function Home() {
             </div>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-2" eyebrow="Next step" title="Let’s build something useful." interactive>
+          <BentoCard className="lg:col-span-2" eyebrow={t('home.nextStep')} title={t('home.build')} interactive>
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3 text-sm text-text-muted"><Terminal size={18} className="text-primary" /> Available for a conversation</div>
+              <div className="flex items-center gap-3 text-sm text-text-muted"><Terminal size={18} className="text-primary" /> {t('home.available')}</div>
               <div className="flex gap-2">
                 <Button target='/contact'>
-                  Contact me <ArrowUpRight size={16} />
+                  {t('home.contact')} <ArrowUpRight size={16} />
                 </Button>
-                <a href={contactsData.cvUrl} className="inline-flex items-center justify-center rounded border-2 border-dashed border-border px-3 py-2.5 text-text-muted transition hover:border-primary/50 hover:text-primary" aria-label="Download CV">
+                <a href={contactsData.cvUrl} className="inline-flex items-center justify-center rounded border-2 border-dashed border-border px-3 py-2.5 text-text-muted transition hover:border-primary/50 hover:text-primary" aria-label={t('home.downloadCv')}>
                   <Download size={16} />
                 </a>
               </div>

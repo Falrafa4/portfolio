@@ -1,14 +1,16 @@
 import { Layers } from 'lucide-react';
 import IconResolver from '../common/IconResolver';
+import { useLanguage } from '../../hooks/useLanguage';
 
 export default function TechStackSection({ techStack }) {
+  const { t } = useLanguage();
   if (!techStack || techStack.length === 0) return null;
 
   return (
     <section className="mb-12">
       <div className="flex items-center gap-2 mb-6">
         <Layers className="text-primary" size={24} />
-        <h2 className="text-2xl font-bold m-0">Tech Stack</h2>
+        <h2 className="text-2xl font-bold m-0">{t('section.techStack')}</h2>
       </div>
       
       <div className="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-wrap gap-3">

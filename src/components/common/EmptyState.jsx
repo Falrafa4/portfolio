@@ -1,6 +1,8 @@
 import { FolderOpen } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
 
 export default function EmptyState({ title = 'No items found', message = 'Try refining your search term or filter.', actionLabel, onAction }) {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col items-center justify-center py-12 px-4 text-center select-none animate-fade-in">
       <div className="p-4 bg-background border border-border rounded-full text-text-muted mb-4 shadow-inner">

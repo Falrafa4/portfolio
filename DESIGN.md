@@ -81,6 +81,15 @@ Status colors may communicate actual project or availability states. Do not use 
 - The current theme initialization uses a saved `theme` value or the operating system preference when no value is saved. `settings.json` says `defaultTheme: "light"`, while older design docs call dark mode the default; do not hardcode either assumption into new components. Follow the live theme context and semantic tokens.
 - If a future task intentionally changes the theme default or token palette, update this file and `src/index.css` together.
 
+## Language behavior
+
+- The interface supports Indonesian (`id`) and English (`en`). Indonesian is the first-visit default; a visitor's selection is stored in local storage and does not change the URL.
+- The language control belongs in the shared title bar beside the theme control. Keep it keyboard-operable, visibly focused, and compact enough for mobile widths.
+- The selector shares the title bar with the theme control because both change a global display preference.
+- Design Read: a global utility control in the calm Explorer shell, ENERGY 1 / RHYTHM 1 / MOTION 1; the two-option segmented control makes the active language clear without adding a new visual motif.
+- `src/i18n/translations.js` is the source for interface labels and messages. `src/data/localizedContent.js` supplies translated editorial portfolio copy while stable IDs, routes, proper names, technology names, and official certificate titles remain unchanged.
+- Update the document `lang` attribute when the active language changes. Format dates with the matching Indonesian or English locale.
+
 ## Avoid
 
 - Generic dashboard layouts, unrelated marketing-page sections, fake operating-system functionality, and visual elements without a product purpose.

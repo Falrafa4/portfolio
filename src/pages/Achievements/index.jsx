@@ -5,6 +5,8 @@ import AchievementCard from '../../components/cards/AchievementCard';
 import EmptyState from '../../components/common/EmptyState';
 import PageTransition from '../../components/common/PageTransition';
 import achievementsData from '../../data/achievements.json';
+import { useLanguage } from '../../hooks/useLanguage';
+import { localizeAchievement } from '../../data/localizedContent';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -23,6 +25,7 @@ const itemVariants = {
 
 export default function Achievements() {
   const { searchQuery, setSearchQuery } = useSearch();
+  const { language, t } = useLanguage();
 
   const filteredAndSortedAchievements = useMemo(() => {
     let result = [...achievementsData];
@@ -31,17 +34,18 @@ export default function Achievements() {
     if (searchQuery.trim() !== '') {
       const query = searchQuery.toLowerCase().trim();
       result = result.filter((item) => {
-        const matchTitle = item.title?.toLowerCase().includes(query);
+        const content = localizeAchievement(item, language);
+        const matchTitle = content.title?.toLowerCase().includes(query);
         const matchOrganizer = item.organizer?.toLowerCase().includes(query);
-        const matchAchievement = item.achievement?.toLowerCase().includes(query);
-        const matchDesc = item.description?.toLowerCase().includes(query);
+        const matchAchievement = content.achievement?.toLowerCase().includes(query);
+        const matchDesc = content.description?.toLowerCase().includes(query);
         return matchTitle || matchOrganizer || matchAchievement || matchDesc;
       });
     }
 
     // 2. Sort: Newest first (by year)
     return result.sort((a, b) => parseInt(b.year) - parseInt(a.year));
-  }, [searchQuery]);
+  }, [searchQuery, language]);
 
   const handleResetSearch = () => {
     setSearchQuery('');
@@ -54,16 +58,16 @@ export default function Achievements() {
         <div className="mb-6 border-b border-border pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-text-main flex items-center gap-2">
-              Achievements
+              {t('nav.achievements')}
             </h1>
             <p className="text-text-muted mt-1 text-sm">
-              Honors, competition victories, and professional awards.
+              {t('achievements.description')}
             </p>
           </div>
           
           {searchQuery && (
             <div className="text-xs text-text-muted self-end sm:self-center font-mono">
-              Showing {filteredAndSortedAchievements.length} of {achievementsData.length} achievements
+              {t('achievements.count', { shown: filteredAndSortedAchievements.length, total: achievementsData.length })}
             </div>
           )}
         </div>
@@ -71,9 +75,9 @@ export default function Achievements() {
         {/* Main Grid or Empty State */}
         {filteredAndSortedAchievements.length === 0 ? (
           <EmptyState
-            title="No achievements match your search"
-            message={`We couldn't find any achievements matching "${searchQuery}". Try searching by competition name, organizer, or reward type.`}
-            actionLabel="Clear Search"
+            title={t('achievements.emptyTitle')}
+            message={t('achievements.emptyMessage', { query: searchQuery })}
+            actionLabel={t('search.clear')}
             onAction={handleResetSearch}
           />
         ) : (
