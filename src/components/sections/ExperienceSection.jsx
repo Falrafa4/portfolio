@@ -1,24 +1,40 @@
-import { Briefcase } from 'lucide-react';
+import clsx from 'clsx';
 import ExperienceItem from '../cards/ExperienceItem';
 import { useLanguage } from '../../hooks/useLanguage';
 
-export default function ExperienceSection({ experiences }) {
+export default function ExperienceSection({ experiences, className = '' }) {
   const { t } = useLanguage();
   if (!experiences || experiences.length === 0) return null;
 
   return (
-    <section className="mb-12">
-      <div className="flex items-center gap-2 mb-6">
-        <Briefcase className="text-primary" size={24} />
-        <h2 className="text-2xl font-bold m-0">{t('section.experiences')}</h2>
-      </div>
-      
-      <div className="bg-surface border border-border rounded-xl p-6 shadow-sm">
-        <div className="ml-2">
-          {experiences.map(exp => (
-            <ExperienceItem key={exp.id} experience={exp} />
-          ))}
+    <section
+      aria-labelledby="experiences-heading"
+      className={clsx(
+        'border-2 border-dashed border-border bg-surface/80 p-5 backdrop-blur-xl sm:p-6',
+        className,
+      )}
+    >
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-primary">
+            {t('home.experienceEyebrow')}
+          </p>
+          <h2
+            id="experiences-heading"
+            className="text-lg font-bold tracking-tight text-text-main sm:text-xl"
+          >
+            {t('section.experiences')}
+          </h2>
         </div>
+        <span className="font-mono text-xs text-text-muted">
+          {t('experiences.count', { count: experiences.length })}
+        </span>
+      </div>
+
+      <div className="ml-1.5">
+        {experiences.map((exp) => (
+          <ExperienceItem key={exp.id} experience={exp} />
+        ))}
       </div>
     </section>
   );

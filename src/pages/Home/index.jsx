@@ -17,6 +17,7 @@ import EmptyState from '../../components/common/EmptyState';
 import PageTransition from '../../components/common/PageTransition';
 import BentoCard from '../../components/ui/BentoCard';
 import IconResolver from '../../components/common/IconResolver';
+import ExperienceSection from '../../components/sections/ExperienceSection';
 import profileData from '../../data/profile.json';
 import projectsData from '../../data/projects.json';
 import experiencesData from '../../data/experiences.json';
@@ -33,11 +34,29 @@ const socialLinks = [
   { label: 'Instagram', href: contactsData.instagram, icon: Sparkles },
 ];
 
+const toTimestamp = (dateString) => {
+  if (!dateString) return 0;
+  const normalized = /^\d{4}-\d{2}$/.test(dateString) ? `${dateString}-01` : dateString;
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(normalized)
+    ? new Date(`${normalized}T00:00:00`)
+    : new Date(normalized);
+  const time = parsed.getTime();
+  return Number.isNaN(time) ? 0 : time;
+};
+
 export default function Home() {
   const { searchQuery, setSearchQuery } = useSearch();
   const { language, t } = useLanguage();
   const profile = localizeProfile(profileData, language);
-  const formatYear = (date) => date ? new Date(date).getFullYear() : t('common.now');
+  const formatMonthYear = (dateString) => {
+    if (!dateString) return t('common.present');
+    const time = toTimestamp(dateString);
+    if (!time) return dateString;
+    return new Date(time).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', {
+      month: 'short',
+      year: 'numeric',
+    });
+  };
   const query = searchQuery.trim().toLowerCase();
   const categoryText = (category) => language === 'id' ? ({ Frontend: t('category.frontend'), Backend: t('category.backend'), Database: t('category.database'), DevOps: t('category.devops'), 'Other Tools': t('category.otherTools'), Library: t('category.library'), Framework: t('category.framework') }[category] || category) : category;
 
@@ -63,10 +82,42 @@ export default function Home() {
     };
   }, [filteredSkills]);
 
-  const featuredProject = localizeProject(projectsData.find((project) => project.featured) || projectsData[0], language);
-  const currentExperience = localizeExperience(experiencesData.find((experience) => experience.current) || experiencesData[0], language);
+  const sortedExperiences = useMemo(() => {
+    return [...experiencesData].sort((a, b) => {
+      if (Boolean(a.current) !== Boolean(b.current)) {
+        return a.current ? -1 : 1;
+      }
+      return toTimestamp(b.startDate) - toTimestamp(a.startDate);
+    });
+  }, []);
 
-  if (query && filteredSkills.length === 0 && filteredTechStack.length === 0) {
+  const localizedExperiences = useMemo(
+    () => sortedExperiences.map((exp) => localizeExperience(exp, language)),
+    [sortedExperiences, language],
+  );
+
+  const filteredExperiences = useMemo(() => {
+    if (!query) return localizedExperiences;
+    return localizedExperiences.filter((exp) => {
+      const searchable = [
+        exp.title,
+        exp.organization,
+        exp.type,
+        exp.location,
+        exp.description,
+        ...(exp.technologies || []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return searchable.includes(query);
+    });
+  }, [localizedExperiences, query]);
+
+  const featuredProject = localizeProject(projectsData.find((project) => project.featured) || projectsData[0], language);
+  const currentExperience = localizedExperiences[0] || null;
+
+  if (query && filteredSkills.length === 0 && filteredTechStack.length === 0 && filteredExperiences.length === 0) {
     return (
       <PageTransition>
         <div className="mx-auto flex min-h-[60vh] max-w-6xl items-center justify-center">
@@ -156,18 +207,34 @@ export default function Home() {
             </Link>
           </BentoCard>
 
-          <BentoCard className="lg:col-span-2" eyebrow={t('home.currentChapter')} title={currentExperience.title}>
-            <div className="flex h-full flex-col justify-between gap-5">
-              <div>
-                <p className="text-sm font-medium text-primary">{currentExperience.organization}</p>
-                <p className="mt-3 text-sm leading-6 text-text-muted">{currentExperience.description}</p>
+          {currentExperience && (
+            <BentoCard className="lg:col-span-2" eyebrow={t('home.currentChapter')} title={currentExperience.title}>
+              <div className="flex h-full flex-col justify-between gap-5">
+                <div>
+                  <div className="flex items-center gap-3">
+                    {currentExperience.logo && (
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white/95 p-1">
+                        <img
+                          src={currentExperience.logo}
+                          alt={currentExperience.organization}
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    )}
+                    <p className="min-w-0 text-sm font-medium text-primary">{currentExperience.organization}</p>
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-text-muted">{currentExperience.description}</p>
+                </div>
+                <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-text-muted">
+                  <span className="font-mono">
+                    {formatMonthYear(currentExperience.startDate)} - {currentExperience.endDate ? formatMonthYear(currentExperience.endDate) : t('common.present')}
+                  </span>
+                  <BriefcaseBusiness size={16} className="text-primary" aria-hidden="true" />
+                </div>
               </div>
-              <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-text-muted">
-                <span>{formatYear(currentExperience.startDate)} - {formatYear(currentExperience.endDate)}</span>
-                <BriefcaseBusiness size={16} className="text-primary" />
-              </div>
-            </div>
-          </BentoCard>
+            </BentoCard>
+          )}
 
           <BentoCard className="lg:col-span-1" eyebrow={t('home.toolkit')} title={t('home.coreTools', { count: filteredTechStack.length })}>
             <div className="flex flex-wrap gap-2">
@@ -255,6 +322,8 @@ export default function Home() {
             </div>
           </BentoCard>
         </div>
+
+        <ExperienceSection experiences={filteredExperiences} className="mt-6" />
       </div>
     </PageTransition>
   );
