@@ -243,7 +243,7 @@ export default function AdminPage() {
               <span>Lihat Portofolio</span>
               <ExternalLink size={15} aria-hidden="true" />
             </Link>
-            <div className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border bg-surface px-1">
+            <div className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border bg-surface [&>button]:inline-flex [&>button]:min-h-[44px] [&>button]:min-w-[44px] [&>button]:cursor-pointer [&>button]:items-center [&>button]:justify-center [&>button]:rounded-md [&>button]:focus:outline-none [&>button]:focus:ring-2 [&>button]:focus:ring-primary [&>button]:focus:ring-offset-2 [&>button]:focus:ring-offset-surface">
               <ThemeToggle />
             </div>
           </div>
