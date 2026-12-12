@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Plus, Save, Trash2 } from 'lucide-react';
 import {
   ConfirmDialog,
@@ -153,6 +153,29 @@ export default function SkillsTechEditor({ data, techIcons = [], onSaveMany }) {
   const techStack = Array.isArray(data?.techStack) ? data.techStack : EMPTY_ARRAY;
 
   const [activeSubTab, setActiveSubTab] = useState('skills');
+  const subTabRefs = useRef({});
+
+  const handleSubTabKeyDown = (e) => {
+    const order = ['skills', 'tech'];
+    const currentIndex = order.indexOf(activeSubTab);
+    let nextTab = null;
+
+    if (e.key === 'ArrowRight') {
+      nextTab = order[(currentIndex + 1) % order.length];
+    } else if (e.key === 'ArrowLeft') {
+      nextTab = order[(currentIndex - 1 + order.length) % order.length];
+    } else if (e.key === 'Home') {
+      nextTab = order[0];
+    } else if (e.key === 'End') {
+      nextTab = order[order.length - 1];
+    }
+
+    if (nextTab) {
+      e.preventDefault();
+      setActiveSubTab(nextTab);
+      subTabRefs.current[nextTab]?.focus();
+    }
+  };
 
   // Skills state
   const [selectedSkillId, setSelectedSkillId] = useState(() => skills[0]?.id ?? null);
@@ -482,16 +505,21 @@ export default function SkillsTechEditor({ data, techIcons = [], onSaveMany }) {
         <div
           role="tablist"
           aria-label="Pilih bagian Keahlian atau Tech Stack"
+          onKeyDown={handleSubTabKeyDown}
           className="inline-flex rounded-lg border border-border bg-background p-1"
         >
           <button
+            ref={(el) => {
+              subTabRefs.current.skills = el;
+            }}
             type="button"
             role="tab"
             id="subtab-skills"
+            tabIndex={activeSubTab === 'skills' ? 0 : -1}
             aria-selected={activeSubTab === 'skills'}
             aria-controls="subpanel-skills"
             onClick={() => setActiveSubTab('skills')}
-            className={`min-h-[40px] rounded-md px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`min-h-[44px] rounded-md px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               activeSubTab === 'skills'
                 ? 'bg-primary text-white dark:text-slate-950'
                 : 'text-text-muted hover:text-text-main'
@@ -500,13 +528,17 @@ export default function SkillsTechEditor({ data, techIcons = [], onSaveMany }) {
             Keahlian ({skills.length})
           </button>
           <button
+            ref={(el) => {
+              subTabRefs.current.tech = el;
+            }}
             type="button"
             role="tab"
             id="subtab-tech"
+            tabIndex={activeSubTab === 'tech' ? 0 : -1}
             aria-selected={activeSubTab === 'tech'}
             aria-controls="subpanel-tech"
             onClick={() => setActiveSubTab('tech')}
-            className={`min-h-[40px] rounded-md px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`min-h-[44px] rounded-md px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               activeSubTab === 'tech'
                 ? 'bg-primary text-white dark:text-slate-950'
                 : 'text-text-muted hover:text-text-main'
