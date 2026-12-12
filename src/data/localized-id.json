@@ -1,0 +1,148 @@
+{
+  "projects": {
+    "bengkel-wahyu-putra": {
+      "shortDescription": "Sistem manajemen order bengkel bubut dengan pemesanan online dan pelacakan status.",
+      "description": "Bengkel Wahyu Putra adalah sistem pengelolaan order bengkel bubut dengan fitur pemesanan layanan secara online dan pelacakan status pengerjaan.",
+      "features": [
+        "Halaman utama berisi informasi layanan dan formulir kontak",
+        "Dasbor admin untuk mengelola jadwal, pelanggan, dan order",
+        "Portal pelanggan untuk melihat riwayat perbaikan dan membuat janji",
+        "Tampilan responsif di ponsel dan desktop"
+      ]
+    },
+    "kopi-iot": {
+      "shortDescription": "Sistem IoT bagi penjual kopi untuk memantau dan mengelola volume ampas kopi.",
+      "description": "Kopi IoT adalah sistem pengelolaan ampas kopi berbasis Internet of Things. Sistem ini membantu penjual kopi memantau volume ampas dan mengirim notifikasi ke kurir pengangkut saat siap diambil.",
+      "features": [
+        "Pemantauan volume ampas kopi berbasis IoT",
+        "Notifikasi real-time untuk kurir pengangkut saat ampas siap diambil",
+        "Dasbor admin untuk mengelola data penjual kopi dan kurir pengangkut",
+        "Antarmuka responsif di layar ponsel dan desktop"
+      ]
+    },
+    "sidowaras": {
+      "shortDescription": "Situs informasi dan panduan Indeks Massa Tubuh (IMT) serta BMR bagi warga Sidoarjo.",
+      "description": "SidoWaras, singkatan dari “Sidoarjo Waras”, adalah situs panduan berat badan dan kesehatan bagi masyarakat Sidoarjo untuk memahami Indeks Massa Tubuh (IMT) dan kebutuhan kalori harian (BMR).",
+      "features": [
+        "Kalkulator interaktif untuk menghitung IMT dan BMR",
+        "Rekomendasi pola hidup sehat berdasarkan hasil IMT dan BMR",
+        "Konten edukasi seputar gaya hidup sehat",
+        "Tata letak responsif untuk perangkat seluler maupun desktop"
+      ]
+    },
+    "aturuang": {
+      "shortDescription": "Situs edukasi keuangan untuk membantu anak muda menyusun anggaran secara mandiri.",
+      "description": "AturUang adalah situs edukasi pengelolaan keuangan dan anggaran yang membantu anak muda mengatur finansial secara mandiri dan praktis sesuai gaya hidup digital.",
+      "features": [
+        "Alat penyusunan anggaran interaktif",
+        "Penetapan dan pelacakan target keuangan",
+        "Materi edukasi literasi keuangan",
+        "Tampilan adaptif untuk ponsel dan desktop"
+      ]
+    },
+    "movinfo": {
+      "shortDescription": "Situs katalog informasi yang menyajikan detail film dan serial TV terbaru.",
+      "description": "MovInfo adalah situs informasi seputar film dan serial TV terbaru, lengkap dengan daftar pemeran, kru, sinopsis cerita, dan ulasan pengguna.",
+      "features": [
+        "Pencarian dan filter judul secara interaktif",
+        "Detail lengkap film dan serial TV",
+        "Ulasan serta peringkat dari pengguna",
+        "Nyaman diakses lewat browser ponsel maupun desktop"
+      ]
+    },
+    "the-news": {
+      "shortDescription": "Portal berita yang menyajikan kabar terkini dan artikel dari berbagai topik.",
+      "description": "The News adalah portal berita yang memuat kabar terkini dan artikel seputar politik, teknologi, olahraga, hiburan, dan topik lainnya.",
+      "features": [
+        "Pembaruan kabar terkini dan notifikasi",
+        "Pengelompokan artikel berdasarkan kategori",
+        "Pencarian untuk menemukan topik berita tertentu",
+        "Tampilan rapi di layar ponsel maupun desktop"
+      ]
+    },
+    "spentaru-archive": {
+      "shortDescription": "Arsip digital untuk menyimpan dan mengelola dokumen historis SMP Negeri 1 Waru.",
+      "description": "Spentaru Archive adalah platform arsip digital untuk menyimpan, mencari, dan mengelola dokumen serta catatan historis SMP Negeri 1 Waru.",
+      "features": [
+        "Sistem login dengan kontrol akses berbasis peran",
+        "Unggah dan pengelolaan dokumen oleh administrator",
+        "Fitur pencarian dan filter untuk menemukan arsip",
+        "Pengenalan gambar AI untuk pengelompokan dokumen",
+        "Mendukung akses dari perangkat seluler dan desktop"
+      ]
+    },
+    "digitalance": {
+      "shortDescription": "Marketplace web bagi siswa SMK Telkom Sidoarjo untuk menjual karya dan jasa digital.",
+      "description": "Digitalance adalah marketplace berbasis web untuk SMK Telkom Sidoarjo yang memfasilitasi siswa menampilkan dan menjual produk maupun layanan digital sejak dini.",
+      "features": [
+        "Registrasi dan autentikasi pengguna",
+        "Etalase keahlian dan portofolio siswa",
+        "Marketplace untuk jual beli produk dan jasa digital",
+        "Dasbor admin untuk mengelola pengguna, produk, dan transaksi",
+        "Tampilan responsif untuk browser ponsel dan desktop"
+      ]
+    },
+    "samling-ai": {
+      "shortDescription": "Platform pengelolaan sampah berbasis analitik data dan machine learning untuk rute angkut.",
+      "description": "Samling AI, singkatan dari “Sampah Lingkungan”, adalah platform pengelolaan sampah berbasis analitik data dan machine learning untuk memprediksi pola timbulan sampah serta menyusun rute pengangkutan.",
+      "features": [
+        "Registrasi dan autentikasi pengguna",
+        "Dasbor admin untuk memantau prediksi timbulan sampah",
+        "Rekomendasi rute pengangkutan berdasarkan pola sampah",
+        "Chatbot untuk pelaporan kendala angkut sampah dan masukan warga",
+        "Akses responsif dari perangkat seluler maupun desktop"
+      ]
+    },
+    "samling-ai-driver": {
+      "shortDescription": "Aplikasi web (PWA) khusus ponsel untuk pengemudi armada sampah dengan panduan rute AI.",
+      "description": "Samling AI Driver adalah aplikasi web (PWA) khusus ponsel untuk pengemudi armada sampah di ekosistem Samling AI, yang menampilkan panduan rute navigasi real-time dari backend AI.",
+      "features": [
+        "Login dan autentikasi pengemudi",
+        "Panduan rute real-time berdasarkan rekomendasi AI",
+        "Berjalan responsif di ponsel maupun desktop"
+      ]
+    }
+  },
+  "achievements": {
+    "ico-2025": {
+      "title": "International Code Olympiad 2025 - Web Development",
+      "achievement": "Juara 3",
+      "description": "Meraih juara 3 kategori Web Development di International Code Olympiad 2025 lewat penguasaan logika komputasi dan pengembangan frontend."
+    },
+    "lks-sda-2026": {
+      "title": "LKS Web Technologies 2026 - Sidoarjo",
+      "achievement": "Juara 1",
+      "description": "Meraih juara 1 LKS Web Technologies tingkat Kabupaten Sidoarjo dalam pengembangan web frontend dan backend."
+    },
+    "lks-jatim-2026": {
+      "title": "LKS Web Technologies 2026 - Jawa Timur",
+      "achievement": "Juara 2",
+      "description": "Meraih juara 2 LKS Web Technologies tingkat Provinsi Jawa Timur, bersaing dengan perwakilan pelajar dari berbagai kabupaten dan kota."
+    },
+    "ai-open-2026": {
+      "title": "AI Open Innovation Challenge 2026",
+      "achievement": "Juara 2",
+      "description": "Meraih juara 2 sektor Waste Management pada AI Open Innovation Challenge 2026 oleh President University (Excellence Scholarship)."
+    }
+  },
+  "experiences": {
+    "exp-1": {
+      "title": "Siswa Jurusan SIJA",
+      "type": "Pendidikan Vokasi",
+      "description": "Menempuh pendidikan vokasi Sistem Informasi, Jaringan, dan Aplikasi (SIJA) dengan fokus pengembangan web dan praktik DevOps."
+    },
+    "exp-2": {
+      "title": "Magang Frontend Developer",
+      "type": "Proyek Industri DTP",
+      "description": "Mengembangkan dan memelihara situs arsip sekolah, menerapkan desain responsif, dan meningkatkan performa."
+    }
+  },
+  "profile": {
+    "professionalTitle": "Fullstack Web Developer",
+    "secondaryTitle": "Sedang mendalami DevOps",
+    "location": "Sidoarjo, Jawa Timur, Indonesia",
+    "shortBio": "Membangun aplikasi web dari frontend hingga backend.",
+    "longBio": "Developer yang berfokus membangun aplikasi web yang rapi, cepat, dan mudah dipelihara.",
+    "availabilityStatus": "Pelajar Aktif"
+  }
+}
