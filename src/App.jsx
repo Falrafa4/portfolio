@@ -1,4 +1,4 @@
-import { useState, lazy } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
 import clsx from "clsx";
 import ExplorerLayout from "./layouts/ExplorerLayout";
@@ -13,13 +13,23 @@ const Certificates = lazy(() => import("./pages/Certificates"));
 const Achievements = lazy(() => import("./pages/Achievements"));
 const Contact = lazy(() => import("./pages/Contact"));
 
+// Development-only local admin page; completely tree-shaken in production builds
+const Admin = import.meta.env.DEV ? lazy(() => import("./pages/Admin")) : null;
+
 function App() {
-  const shouldSkipBoot = localStorage.getItem('has_booted') === 'true' || !settingsData.enableBootAnimation;
+  const isDevAdminRoute =
+    import.meta.env.DEV &&
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/admin");
+  const shouldSkipBoot =
+    isDevAdminRoute ||
+    localStorage.getItem("has_booted") === "true" ||
+    !settingsData.enableBootAnimation;
   const [isBooting, setIsBooting] = useState(!shouldSkipBoot);
 
   const handleBootComplete = () => {
     setIsBooting(false);
-    localStorage.setItem('has_booted', 'true');
+    localStorage.setItem("has_booted", "true");
   };
 
   return (
@@ -42,6 +52,16 @@ function App() {
             <Route path="achievements" element={<Achievements />} />
             <Route path="contact" element={<Contact />} />
           </Route>
+          {import.meta.env.DEV && Admin && (
+            <Route
+              path="admin"
+              element={
+                <Suspense fallback={null}>
+                  <Admin />
+                </Suspense>
+              }
+            />
+          )}
         </Routes>
       </div>
 
