@@ -88,7 +88,6 @@
     "credentialUrl": "",
     "image": "/assets/images/certificates/fundamental-of-assistant-web-developer.webp"
   },
-
   {
     "id": "invofest-2024",
     "title": "Invofest 2024 - Web Design",
@@ -198,5 +197,15 @@
     "pdfUrl": "https://drive.google.com/file/d/1LMP_qEpkOC_QxvMw5a2IEQpcbXNjtdbv/view?usp=sharing",
     "credentialUrl": "",
     "image": "/assets/images/certificates/ukl-2.webp"
+  },
+  {
+    "id": "bootcamp-lks-provinsi-tahun-2026",
+    "title": "Bootcamp LKS Provinsi Tahun 2026",
+    "issuer": "PT. Universal Big Data",
+    "issueDate": "2026-03-17",
+    "category": "Bootcamps & Courses",
+    "pdfUrl": "",
+    "credentialUrl": "",
+    "image": "/assets/images/certificates/bootcamp-lks-provinsi-tahun-2026.webp"
   }
 ]
