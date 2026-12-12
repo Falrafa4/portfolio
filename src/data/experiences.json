@@ -3,24 +3,56 @@
     "id": "exp-1",
     "title": "Student SMK Telkom Sidoarjo",
     "organization": "SMK Telkom Sidoarjo",
+    "logo": "/assets/images/experiences/smk-telkom-sidoarjo.webp",
     "type": "Student",
     "startDate": "2024-07-01",
     "endDate": "",
     "location": "Remote",
     "description": "Currently pursuing vocational education in Information Systems, Networking, and Applications (SIJA), focusing on web development and DevOps practices.",
-    "technologies": ["HTML", "CSS", "JavaScript", "Tailwind CSS", "PHP", "Laravel", "React.js", "DevOps"],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Tailwind CSS",
+      "PHP",
+      "Laravel",
+      "React.js",
+      "DevOps"
+    ],
     "current": true
   },
   {
     "id": "exp-2",
     "title": "Frontend Developer Intern",
     "organization": "SMP Negeri 1 Waru",
+    "logo": "/assets/images/experiences/smp-negeri-1-waru.webp",
     "type": "DTP Industry Project",
     "startDate": "2026-05-01",
     "endDate": "2026-06-01",
     "location": "Hybrid (Remote & On-site)",
     "description": "Worked on developing and maintaining the archive school's website, implementing responsive designs and optimizing performance.",
-    "technologies": ["React.js", "Tailwind CSS", "JavaScript"],
+    "technologies": [
+      "React.js",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
     "current": false
+  },
+  {
+    "id": "exp-3",
+    "title": "Associate Software Engineer",
+    "organization": "PT. Sentra Vidya Utama",
+    "logo": "/assets/images/experiences/pt-sentra-vidya-utama.webp",
+    "type": "Work",
+    "startDate": "2026-12-07",
+    "endDate": "",
+    "location": "On-site",
+    "description": "Developing software development and teamwork skills within the company for products intended for higher education institutions.",
+    "technologies": [
+      "Software Engineer",
+      "Software Development",
+      "Product Development Life Cycle"
+    ],
+    "current": true
   }
 ]

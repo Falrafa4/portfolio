@@ -7,7 +7,7 @@ import { useLanguage } from "../../hooks/useLanguage";
 export default function TitleBar({ onMenuClick }) {
   const { t } = useLanguage();
   return (
-    <header className="flex h-12 items-center justify-between border-b border-border bg-transparent px-2 select-none sm:h-16" role="banner">
+    <header className="flex h-12 items-center justify-between border-b border-border bg-transparent px-2 select-none sm:h-12" role="banner">
       <div className="flex items-center gap-3">
         {/* Mobile Menu Button - Only visible on small screens */}
         <button
