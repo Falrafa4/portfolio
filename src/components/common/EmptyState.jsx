@@ -1,15 +1,28 @@
 import { FolderOpen } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 
-export default function EmptyState({ title = 'No items found', message = 'Try refining your search term or filter.', actionLabel, onAction }) {
-  const { t } = useLanguage();
+export default function EmptyState({ title, message, actionLabel, onAction }) {
+  const { language, t } = useLanguage();
+  const defaultTitle = t('empty.defaultTitle');
+  const defaultMessage = t('empty.defaultMessage');
+  const resolvedTitle = title ?? (
+    defaultTitle !== 'empty.defaultTitle'
+      ? defaultTitle
+      : (language === 'id' ? 'Tidak ada item ditemukan' : 'No items found')
+  );
+  const resolvedMessage = message ?? (
+    defaultMessage !== 'empty.defaultMessage'
+      ? defaultMessage
+      : (language === 'id' ? 'Coba ubah kata kunci pencarian atau filter.' : 'Try refining your search term or filter.')
+  );
+
   return (
     <div className="flex flex-col items-center justify-center py-12 px-4 text-center select-none animate-fade-in">
       <div className="p-4 bg-background border border-border rounded-full text-text-muted mb-4 shadow-inner">
         <FolderOpen size={48} className="stroke-[1.25] opacity-80" />
       </div>
-      <h3 className="text-lg font-semibold text-text-main mb-2">{title}</h3>
-      <p className="text-sm text-text-muted max-w-sm mb-6 leading-relaxed">{message}</p>
+      <h3 className="text-lg font-semibold text-text-main mb-2">{resolvedTitle}</h3>
+      <p className="text-sm text-text-muted max-w-sm mb-6 leading-relaxed">{resolvedMessage}</p>
       
       {actionLabel && onAction && (
         <button

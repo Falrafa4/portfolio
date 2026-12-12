@@ -62,9 +62,9 @@ export default function ProjectCard({ project }) {
           {content.title}
         </h3>
         
-        {project.role && (
+        {content.role && (
           <span className="text-xs text-primary/80 font-medium mb-2">
-            {language === 'id' ? project.role?.replace('Fullstack Developer', 'Developer Fullstack').replace('Frontend Developer', 'Developer Frontend').replace('Backend Developer', 'Developer Backend').replace('Web Developer', 'Developer Web') : content.role}
+            {content.role}
           </span>
         )}
 

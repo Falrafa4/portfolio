@@ -57,7 +57,7 @@ export default function Projects() {
         const matchTech = project.technologies?.some((tech) =>
           tech.toLowerCase().includes(query)
         );
-        const matchFeatures = project.features?.some((feature) =>
+        const matchFeatures = content.features?.some((feature) =>
           feature.toLowerCase().includes(query)
         );
 
@@ -72,7 +72,21 @@ export default function Projects() {
     });
   }, [activeCategory, searchQuery, language]);
 
-  const categoryLabel = (category) => category === allCategory ? t('projects.all') : category;
+  const categoryKeys = {
+    [allCategory]: 'projects.all',
+    Fullstack: 'category.fullstack',
+    Frontend: 'category.frontend',
+    Backend: 'category.backend',
+    'IoT & Web': 'category.iotWeb',
+    'Mobile & PWA': 'category.mobilePwa',
+  };
+
+  const categoryLabel = (category) => {
+    const key = categoryKeys[category];
+    if (!key) return category;
+    const translated = t(key);
+    return translated === key ? category : translated;
+  };
 
   const handleResetFilters = () => {
     setSearchQuery('');

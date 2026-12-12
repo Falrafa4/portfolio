@@ -1,5 +1,5 @@
 import { useState, Suspense, useEffect } from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import TitleBar from '../components/layout/TitleBar';
 import Toolbar from '../components/layout/Toolbar';
 import Sidebar from '../components/layout/Sidebar';
@@ -10,9 +10,50 @@ import BottomNavbar from '../components/navigation/BottomNavbar';
 import { AnimatePresence } from 'framer-motion';
 import clsx from 'clsx';
 import { useLanguage } from '../hooks/useLanguage';
+import projectsData from '../data/projects.json';
+import { localizeProject } from '../data/localizedContent';
+
+const ROUTE_TITLE_KEYS = {
+  '/projects': 'nav.projects',
+  '/certificates': 'nav.certificates',
+  '/achievements': 'nav.achievements',
+  '/contact': 'nav.contact',
+};
+
+function getDocumentTitle(pathname, language, t) {
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  const siteSuffix = language === 'id' ? 'Portofolio Naufal Rafa' : "Naufal Rafa's Portfolio";
+
+  if (normalizedPath === '/') {
+    return language === 'id'
+      ? "Muhammad Naufal Rafa Al As'ad | Portofolio Fullstack Web Developer"
+      : "Muhammad Naufal Rafa Al As'ad | Fullstack Web Developer Portfolio";
+  }
+
+  const routeKey = ROUTE_TITLE_KEYS[normalizedPath];
+  if (routeKey) {
+    return `${t(routeKey)} | ${siteSuffix}`;
+  }
+
+  if (normalizedPath.startsWith('/projects/')) {
+    const rawSlug = normalizedPath.slice('/projects/'.length);
+    let slug = rawSlug;
+    try {
+      slug = decodeURIComponent(rawSlug);
+    } catch {
+      slug = rawSlug;
+    }
+    const project = projectsData.find((item) => item.slug === slug);
+    const pageTitle = project ? localizeProject(project, language).title : t('project.notFound');
+    return `${pageTitle} | ${siteSuffix}`;
+  }
+
+  return siteSuffix;
+}
 
 export default function ExplorerLayout() {
-  const { language } = useLanguage();
+  const location = useLocation();
+  const { language, t } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
     return localStorage.getItem('sidebar_open') === 'true';
@@ -21,7 +62,8 @@ export default function ExplorerLayout() {
 
   useEffect(() => {
     document.documentElement.lang = language;
-  }, [language]);
+    document.title = getDocumentTitle(location.pathname, language, t);
+  }, [language, location.pathname, t]);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);

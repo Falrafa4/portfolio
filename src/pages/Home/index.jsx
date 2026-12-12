@@ -13,6 +13,7 @@ import {
   User,
 } from 'lucide-react';
 import { useSearch } from '../../hooks/useSearch';
+import EmptyState from '../../components/common/EmptyState';
 import PageTransition from '../../components/common/PageTransition';
 import BentoCard from '../../components/ui/BentoCard';
 import IconResolver from '../../components/common/IconResolver';
@@ -33,7 +34,7 @@ const socialLinks = [
 ];
 
 export default function Home() {
-  const { searchQuery } = useSearch();
+  const { searchQuery, setSearchQuery } = useSearch();
   const { language, t } = useLanguage();
   const profile = localizeProfile(profileData, language);
   const formatYear = (date) => date ? new Date(date).getFullYear() : t('common.now');
@@ -69,11 +70,12 @@ export default function Home() {
     return (
       <PageTransition>
         <div className="mx-auto flex min-h-[60vh] max-w-6xl items-center justify-center">
-          <BentoCard className="max-w-lg text-center" eyebrow={t('search.placeholder')} title={t('home.noSkills')}>
-            <p className="text-sm leading-7 text-text-muted">
-              {t('home.searchTip')}
-            </p>
-          </BentoCard>
+          <EmptyState
+            title={t('home.noSkills')}
+            message={t('home.searchTip')}
+            actionLabel={t('search.clear')}
+            onAction={() => setSearchQuery('')}
+          />
         </div>
       </PageTransition>
     );
@@ -147,7 +149,7 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-slate-950/75 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-4 text-white">
-                  <span className="text-sm font-medium">{featuredProject.shortDescription}</span>
+                  <span className="min-w-0 flex-1 line-clamp-2 text-sm font-medium">{featuredProject.shortDescription}</span>
                   <ArrowUpRight size={20} className="shrink-0" />
                 </div>
               </div>
