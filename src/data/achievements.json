@@ -11,7 +11,7 @@
   {
     "id": "lks-sda-2026",
     "title": "LKS Web Technologies 2026 - Sidoarjo",
-    "organizer": "Pusat Prestasi Nasional",
+    "organizer": "Cabang Dinas Pendidikan Provinsi Jawa Timur Wilayah Sidoarjo",
     "year": "2026",
     "achievement": "1st Place Winner",
     "description": "Won 1st place in the LKS Web Technologies competition at Sidoarjo regency level, demonstrating expertise in frontend and backend web development.",
@@ -20,7 +20,7 @@
   {
     "id": "lks-jatim-2026",
     "title": "LKS Web Technologies 2026 - East Java",
-    "organizer": "Pusat Prestasi Nasional",
+    "organizer": "Dinas Pendidikan Provinsi Jawa Timur",
     "year": "2026",
     "achievement": "2nd Place Winner",
     "description": "Achieved 2nd place in LKS Web Technologies at the East Java provincial level among top student developers representing their regencies.",
@@ -34,5 +34,14 @@
     "achievement": "2nd Place Winner",
     "description": "Won 2nd place in the Waste Management Sector at the AI Open Innovation Challenge 2026 (President University, Excellence Scholarship).",
     "image": "/assets/images/achievements/ai-open-2026.webp"
+  },
+  {
+    "id": "lks-sda-2027",
+    "title": "LKS Web Technologies 2027 - Sidoarjo",
+    "organizer": "Cabang Dinas Pendidikan Provinsi Jawa Timur Wilayah Sidoarjo",
+    "year": "2027",
+    "achievement": "1st Place Winner",
+    "description": "Won 1st place in the LKS Web Technologies competition at Sidoarjo regency level, demonstrating expertise in game development with HTML, CSS, JavaScript and full-stack web development.",
+    "image": "/assets/images/achievements/lks-sda-2027.webp"
   }
 ]

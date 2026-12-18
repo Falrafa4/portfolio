@@ -204,7 +204,7 @@
     "demoUrl": "https://digitalance.my.id",
     "role": "Backend Developer",
     "status": "Finished",
-    "featured": true
+    "featured": false
   },
   {
     "id": "samling-ai",
@@ -230,7 +230,7 @@
     "demoUrl": "https://samling-ai.vercel.app",
     "role": "Fullstack Developer",
     "status": "Finished",
-    "featured": false
+    "featured": true
   },
   {
     "id": "samling-ai-driver",
